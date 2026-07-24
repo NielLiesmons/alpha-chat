@@ -3,7 +3,6 @@ package com.polli.android.chat
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.graphics.drawable.GradientDrawable
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.animation.OvershootInterpolator
@@ -41,7 +40,7 @@ internal object ViewReactionPills {
             val emoji =
                 TextView(context).apply {
                     text = reaction.emoji
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                    ViewChatUi.setTextSizeSp(this, 15f)
                     setTextColor(0xFFFFFFFF.toInt())
                 }
             pill.addView(
@@ -84,7 +83,7 @@ internal object ViewReactionPills {
                 val count =
                     TextView(context).apply {
                         text = reaction.count.toString()
-                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                        ViewChatUi.setTextSizeSp(this, 11f)
                         setTextColor(ViewChatUi.whiteAlpha(0.66f))
                     }
                 pill.addView(

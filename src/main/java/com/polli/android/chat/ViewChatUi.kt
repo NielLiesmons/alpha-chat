@@ -7,9 +7,11 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.method.LinkMovementMethod
 import android.text.style.URLSpan
+import android.util.TypedValue
 import android.widget.TextView
 import com.polli.android.contacts.avatars.GeneratedContactPhoto
 import com.polli.android.settings.AppPrefs
+import com.polli.android.settings.AppSettingsNotifier
 import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliDimens
 import com.polli.ui.theme.AccentThemes
@@ -24,8 +26,32 @@ internal object ViewChatUi {
         SimpleDateFormat("HH:mm", Locale.getDefault())
     }
 
+    @Volatile private var cachedScaleGeneration = -1
+    @Volatile private var cachedScaleFactor = 1f
+
+    /**
+     * App UI-scale factor for View chat chrome. Cached on [AppSettingsNotifier.generation]
+     * so bind paths stay cheap — only the rare scale-slider change invalidates.
+     */
+    fun uiScale(context: Context): Float {
+        val gen = AppSettingsNotifier.generation
+        if (gen != cachedScaleGeneration) {
+            cachedScaleFactor = AppPrefs(context).uiScalePreset.factor
+            cachedScaleGeneration = gen
+        }
+        return cachedScaleFactor
+    }
+
+    /** Design-dp → px, including app UI scale (baseline density × factor). */
     fun dp(context: Context, value: Float): Int =
-        (value * context.resources.displayMetrics.density).roundToInt()
+        (value * context.resources.displayMetrics.density * uiScale(context)).roundToInt()
+
+    /** Design-sp for [TextView.setTextSize] with [TypedValue.COMPLEX_UNIT_SP]. */
+    fun sp(context: Context, value: Float): Float = value * uiScale(context)
+
+    fun setTextSizeSp(view: TextView, sizeSp: Float) {
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp(view.context, sizeSp))
+    }
 
     fun formatTime(ts: Long): String {
         if (ts <= 0) return ""

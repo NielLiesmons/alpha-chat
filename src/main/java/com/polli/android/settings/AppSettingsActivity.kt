@@ -15,7 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
+import com.polli.android.ui.PolliSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -108,6 +108,6 @@ private fun SettingsToggle(
         PolliIcon(icon, 18.dp, PolliColors.White66)
         Spacer(modifier = Modifier.padding(10.dp))
         Text(title, color = PolliColors.White85, modifier = Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChecked)
+        PolliSwitch(checked = checked, onCheckedChange = onChecked)
     }
 }

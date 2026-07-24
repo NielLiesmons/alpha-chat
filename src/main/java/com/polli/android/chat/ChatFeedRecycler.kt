@@ -19,7 +19,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.polli.android.BuildConfig
-import com.polli.android.settings.LocalAppPrefs
 import com.polli.android.platform.PolliAudioPlaybackViewModel
 import com.polli.android.theme.PolliDimens
 import dev.chrisbanes.haze.HazeState
@@ -47,15 +46,13 @@ fun ChatFeedRecycler(
     onUnreadBelow: (Int) -> Unit,
     consumeScrollToBottomOnReload: () -> Boolean,
 ) {
-    val prefs = LocalAppPrefs.current
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
-    val uiScale = prefs.uiScalePreset.factor
+    // Design-dp lane width (unscaled). View holders convert via ViewChatUi.dp (includes app scale).
     val maxBubbleWidth =
-        remember(configuration.screenWidthDp, uiScaleRevision) {
-            val screenWidth = (configuration.screenWidthDp / uiScale).dp
+        remember(configuration.screenWidthDp) {
             chatBubbleLaneMaxWidth(
-                screenWidth = screenWidth,
+                screenWidth = configuration.screenWidthDp.dp,
                 startGutter = PolliDimens.ChatRowPaddingH,
                 endGutter = PolliDimens.ChatRowPaddingH,
             )
@@ -69,9 +66,9 @@ fun ChatFeedRecycler(
     val reactionPulse = viewModel.reactionPulse
     @Suppress("UNUSED_VARIABLE")
     val contentGenTick = contentGeneration
-
+    // Include uiScaleRevision so holders are rebuilt with scaled dp/sp (rare; slider only).
     val adapter =
-        remember(maxBubbleWidth) {
+        remember(maxBubbleWidth, uiScaleRevision) {
             PolliConversationAdapter(
                 viewModel = viewModel,
                 maxBubbleWidth = maxBubbleWidth,
@@ -198,6 +195,27 @@ fun ChatFeedRecycler(
                     }
                 }
                 scrollController.recyclerView = recycler
+                // Scale change recreates the adapter — swap onto the live RecyclerView (rare).
+                if (recycler.adapter !== adapter) {
+                    val layoutManager = recycler.layoutManager as? PolliChatLayoutManager
+                    val anchor =
+                        if (layoutManager != null && !viewModel.pendingFirstLoadScroll) {
+                            ChatFeedScrollAnchor.capture(
+                                recycler,
+                                layoutManager,
+                                recycler.adapter?.itemCount ?: 0,
+                            )
+                        } else {
+                            null
+                        }
+                    adapter.changeData(viewModel.adapterMessageIds())
+                    recycler.adapter = adapter
+                    if (layoutManager != null && anchor != null) {
+                        ChatFeedScrollAnchor.restore(layoutManager, anchor, adapter.itemCount)
+                    }
+                    appliedUiScaleRevision = uiScaleRevision
+                    appliedGeneration = reloadGeneration
+                }
                 adapter.updateChrome(highlightId, reactionPulse)
                 if (appliedRowRefresh != viewModel.rowRefreshToken) {
                     appliedRowRefresh = viewModel.rowRefreshToken
@@ -205,7 +223,6 @@ fun ChatFeedRecycler(
                 }
                 if (appliedUiScaleRevision != uiScaleRevision) {
                     appliedUiScaleRevision = uiScaleRevision
-                    adapter.changeData(viewModel.adapterMessageIds())
                 }
                 if (appliedGeneration != reloadGeneration) {
                     syncFeed(recycler)

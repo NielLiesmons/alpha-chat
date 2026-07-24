@@ -3,7 +3,6 @@ package com.polli.android.chat
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.util.TypedValue
 import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -15,7 +14,7 @@ class ChatDayHeaderView(context: Context) : FrameLayout(context) {
 
     init {
         label.setTextColor(Color.argb(217, 255, 255, 255))
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+        ViewChatUi.setTextSizeSp(label, 12f)
         label.gravity = Gravity.CENTER
         label.setPadding(dp(12), dp(4), dp(12), dp(4))
         label.background =

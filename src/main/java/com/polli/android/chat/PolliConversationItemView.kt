@@ -2,7 +2,6 @@ package com.polli.android.chat
 
 import android.content.Context
 import android.graphics.drawable.ColorDrawable
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -75,20 +74,20 @@ class PolliConversationItemView(context: Context) : FrameLayout(context) {
 
         bodyView.setLineSpacing(0f, 1.15f)
 
-        authorView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+        ViewChatUi.setTextSizeSp(authorView, 13f)
         authorView.typeface = com.polli.android.theme.PolliTypefaces.bold(context)
         bodyView.typeface = com.polli.android.theme.PolliTypefaces.regular(context)
-        incomingMetaView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+        ViewChatUi.setTextSizeSp(incomingMetaView, 11f)
         incomingMetaView.setTextColor(ViewChatUi.whiteAlpha(0.33f))
         incomingMetaView.typeface = com.polli.android.theme.PolliTypefaces.regular(context)
 
-        outgoingEdited.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+        ViewChatUi.setTextSizeSp(outgoingEdited, 11f)
         outgoingEdited.setTextColor(ViewChatUi.whiteAlpha(0.33f))
         outgoingEdited.typeface = com.polli.android.theme.PolliTypefaces.regular(context)
-        outgoingTime.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+        ViewChatUi.setTextSizeSp(outgoingTime, 11f)
         outgoingTime.setTextColor(ViewChatUi.white66())
         outgoingTime.typeface = com.polli.android.theme.PolliTypefaces.regular(context)
-        outgoingStateText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+        ViewChatUi.setTextSizeSp(outgoingStateText, 11f)
         outgoingStateText.setTextColor(ViewChatUi.white66())
         outgoingStateText.typeface = com.polli.android.theme.PolliTypefaces.regular(context)
 
@@ -313,7 +312,7 @@ class PolliConversationItemView(context: Context) : FrameLayout(context) {
         if (bodyHasText) {
             bodyView.visibility = View.VISIBLE
             val emojiOnly = EmojiText.isEmojiOnlyShortText(message.text)
-            bodyView.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (emojiOnly) 14.5f * EmojiText.EMOJI_MAGNIFY else 14.5f)
+            ViewChatUi.setTextSizeSp(bodyView, if (emojiOnly) 14.5f * EmojiText.EMOJI_MAGNIFY else 14.5f)
             bodyView.setTextColor(if (message.isOutgoing) 0xFFFFFFFF.toInt() else ViewChatUi.whiteAlpha(0.85f))
             if (hasLinks) {
                 ViewChatUi.configureLinkBody(bodyView, message.isOutgoing, context)

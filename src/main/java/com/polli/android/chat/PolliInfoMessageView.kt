@@ -1,7 +1,6 @@
 package com.polli.android.chat
 
 import android.content.Context
-import android.util.TypedValue
 import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -14,7 +13,7 @@ class PolliInfoMessageView(context: Context) : FrameLayout(context) {
 
     init {
         label.gravity = Gravity.CENTER
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+        ViewChatUi.setTextSizeSp(label, 12.5f)
         label.setTextColor(ViewChatUi.whiteAlpha(0.55f))
         label.setPadding(
             ViewChatUi.dp(context, 16f),

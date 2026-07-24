@@ -2,7 +2,6 @@ package com.polli.android.chat
 
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
-import android.util.TypedValue
 import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -31,7 +30,7 @@ class PolliTextMessageRowView(context: Context) : FrameLayout(context) {
         }
 
     init {
-        bubble.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
+        ViewChatUi.setTextSizeSp(bubble, 14.5f)
         bubble.setLineSpacing(0f, 1.15f)
         bubble.setPadding(
             dp(PolliDimens.ChatBubbleInsetH.value),

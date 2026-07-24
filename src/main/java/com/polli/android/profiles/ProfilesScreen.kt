@@ -23,7 +23,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +41,7 @@ import com.polli.android.BaseComposeActivity
 import com.polli.android.navigation.AppNav
 import com.polli.android.settings.AccentPreset
 import com.polli.android.settings.AppPrefs
+import com.polli.android.ui.PolliSwitch
 import com.polli.android.ui.UiScaleSlider
 import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliDimens
@@ -366,7 +366,7 @@ private fun SettingsToggleRow(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        PolliSwitch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }
 

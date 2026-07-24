@@ -22,6 +22,7 @@ typealias AccentPreset = com.polli.domain.prefs.AccentPreset
 private const val PREFS = "polli_prefs"
 private const val KEY_SCALE = "ui_scale_preset"
 private const val KEY_SCALE_V2 = "ui_scale_preset_v2"
+private const val KEY_SCALE_V3 = "ui_scale_preset_v3"
 private const val KEY_RESPECT_SYSTEM = "respect_system_scale"
 private const val KEY_ACCENT = "accent_preset"
 private const val KEY_USE_DC_HOME = "use_dc_home"
@@ -46,6 +47,7 @@ class AppPrefs(context: Context) : UiPreferences {
             sp.edit()
                 .putInt(KEY_SCALE, value.ordinal)
                 .putBoolean(KEY_SCALE_V2, true)
+                .putBoolean(KEY_SCALE_V3, true)
                 .apply()
             AppSettingsNotifier.notifyChanged()
         }
@@ -62,6 +64,25 @@ class AppPrefs(context: Context) : UiPreferences {
             sp.edit()
                 .putInt(KEY_SCALE, migrated.ordinal)
                 .putBoolean(KEY_SCALE_V2, true)
+                .putBoolean(KEY_SCALE_V3, true)
+                .apply()
+            return migrated
+        }
+        if (!sp.getBoolean(KEY_SCALE_V3, false)) {
+            // Map former 9-step ordinals onto the 7-step ladder.
+            val old = sp.getInt(KEY_SCALE, UiScalePreset.default.ordinal).coerceIn(0, 8)
+            val migrated = when (old) {
+                0 -> UiScalePreset.Small
+                1, 2 -> UiScalePreset.Step2
+                3 -> UiScalePreset.Step3
+                4 -> UiScalePreset.Normal
+                5 -> UiScalePreset.Step5
+                6, 7 -> UiScalePreset.Step6
+                else -> UiScalePreset.Large
+            }
+            sp.edit()
+                .putInt(KEY_SCALE, migrated.ordinal)
+                .putBoolean(KEY_SCALE_V3, true)
                 .apply()
             return migrated
         }

@@ -1,22 +1,23 @@
 package com.polli.domain.prefs
 
-/** Nine-step UI scale — Small … Normal … Large with three steps between each anchor. */
+/**
+ * Seven-step UI scale — Small … Normal … Large.
+ * Default is the second-from-right step (slightly above 1.0).
+ */
 enum class UiScalePreset(val factor: Float, val label: String) {
     Small(0.85f, "Small"),
-    Step2(0.89f, ""),
-    Step3(0.93f, ""),
-    Step4(0.97f, ""),
-    Normal(1.0f, "Normal"),
-    Step6(1.03f, ""),
-    Step7(1.06f, ""),
-    Step8(1.09f, ""),
+    Step2(0.90f, ""),
+    Step3(0.95f, ""),
+    Normal(1.00f, "Normal"),
+    Step5(1.04f, ""),
+    Step6(1.08f, ""),
     Large(1.12f, "Large"),
     ;
 
     val anchor: UiScaleAnchor
         get() = when (ordinal) {
-            in 0..3 -> UiScaleAnchor.Small
-            in 4..6 -> UiScaleAnchor.Normal
+            in 0..1 -> UiScaleAnchor.Small
+            in 2..4 -> UiScaleAnchor.Normal
             else -> UiScaleAnchor.Large
         }
 
@@ -31,7 +32,8 @@ enum class UiScalePreset(val factor: Float, val label: String) {
         }
 
     companion object {
-        val default: UiScalePreset = Step8
+        /** Second-most-right step — the resting / default scale. */
+        val default: UiScalePreset = Step6
     }
 }
 

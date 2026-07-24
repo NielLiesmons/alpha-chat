@@ -3,6 +3,7 @@ package com.polli.android.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -31,16 +32,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.polli.android.theme.PolliColors
 import com.polli.domain.prefs.UiScaleAnchor
 import com.polli.domain.prefs.UiScalePreset
-import com.polli.android.theme.PolliColors
 import kotlin.math.roundToInt
 
 private val SlitHeight = 6.dp
 private val ThumbWidth = 28.dp
 private val ThumbHeight = 40.dp
 private val TickGapAboveSlit = 10.dp
-private val ThumbLift = ThumbHeight / 2 - SlitHeight - 2.dp
 
 @Composable
 fun UiScaleSlider(
@@ -55,25 +55,36 @@ fun UiScaleSlider(
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(ThumbHeight + TickGapAboveSlit + 18.dp),
+                .height(ThumbHeight + TickGapAboveSlit + SlitHeight),
         ) {
             val trackWidthPx = with(density) { maxWidth.toPx() }
             val thumbWidthPx = with(density) { ThumbWidth.toPx() }
             val travelPx = (trackWidthPx - thumbWidthPx).coerceAtLeast(1f)
             val stepPx = travelPx / (presets.size - 1).coerceAtLeast(1)
 
-            var dragOffsetPx by remember { mutableFloatStateOf(stepPx * presets.indexOf(value).coerceAtLeast(0)) }
+            var dragOffsetPx by remember {
+                mutableFloatStateOf(stepPx * presets.indexOf(value).coerceAtLeast(0))
+            }
 
             LaunchedEffect(value, stepPx) {
                 dragOffsetPx = stepPx * presets.indexOf(value).coerceAtLeast(0)
             }
 
-            fun snapToNearest() {
+            fun snapToNearestFromThumb() {
                 val nearest = (dragOffsetPx / stepPx).roundToInt().coerceIn(0, presets.lastIndex)
                 dragOffsetPx = stepPx * nearest
                 onValueChange(presets[nearest])
             }
 
+            fun snapToNearestFromTap(x: Float) {
+                // Tap x is relative to the track; map through thumb center positions.
+                val thumbCenter = (x - thumbWidthPx / 2f).coerceIn(0f, travelPx)
+                val nearest = (thumbCenter / stepPx).roundToInt().coerceIn(0, presets.lastIndex)
+                dragOffsetPx = stepPx * nearest
+                onValueChange(presets[nearest])
+            }
+
+            // Growing ticks sit above the rail.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -82,7 +93,7 @@ fun UiScaleSlider(
                 verticalAlignment = Alignment.Bottom,
             ) {
                 presets.forEachIndexed { index, _ ->
-                    val tickHeight = 10.dp + (index * 4).dp
+                    val tickHeight = 10.dp + (index * 3).dp
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -99,22 +110,27 @@ fun UiScaleSlider(
                 }
             }
 
+            // Rail / slit — vertical center of this box aligns with thumb center.
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(SlitHeight)
-                    .align(Alignment.BottomCenter)
+                    .align(Alignment.CenterStart)
                     .clip(RoundedCornerShape(999.dp))
                     .background(PolliColors.White16),
             )
 
+            // Full-track hit target: drag + tap-to-nearest of 7 steps.
             Box(
                 modifier = Modifier
                     .matchParentSize()
                     .zIndex(1f)
                     .pointerInput(presets.size, trackWidthPx, stepPx) {
+                        detectTapGestures { offset -> snapToNearestFromTap(offset.x) }
+                    }
+                    .pointerInput(presets.size, trackWidthPx, stepPx) {
                         detectHorizontalDragGestures(
-                            onDragEnd = { snapToNearest() },
+                            onDragEnd = { snapToNearestFromThumb() },
                             onHorizontalDrag = { change, dragAmount ->
                                 change.consume()
                                 dragOffsetPx = (dragOffsetPx + dragAmount).coerceIn(0f, travelPx)
@@ -123,11 +139,11 @@ fun UiScaleSlider(
                     },
             )
 
+            // Thumb vertically centered on the rail.
             Box(
                 modifier = Modifier
                     .offset { IntOffset(dragOffsetPx.roundToInt(), 0) }
-                    .align(Alignment.BottomStart)
-                    .offset(y = -ThumbLift)
+                    .align(Alignment.CenterStart)
                     .zIndex(2f)
                     .size(ThumbWidth, ThumbHeight)
                     .clip(RoundedCornerShape(10.dp))

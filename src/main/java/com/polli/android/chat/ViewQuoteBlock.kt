@@ -3,7 +3,6 @@ package com.polli.android.chat
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.text.TextUtils
-import android.util.TypedValue
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -53,11 +52,11 @@ internal class ViewQuoteBlock(context: Context) : LinearLayout(context) {
                         cornerPx.toFloat(),
                     )
             }
-        authorView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+        ViewChatUi.setTextSizeSp(authorView, 13f)
         authorView.typeface = com.polli.android.theme.PolliTypefaces.bold(context)
         authorView.maxLines = 1
         authorView.ellipsize = TextUtils.TruncateAt.END
-        previewView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+        ViewChatUi.setTextSizeSp(previewView, 13f)
         previewView.typeface = com.polli.android.theme.PolliTypefaces.regular(context)
         previewView.maxLines = 1
         previewView.ellipsize = TextUtils.TruncateAt.END

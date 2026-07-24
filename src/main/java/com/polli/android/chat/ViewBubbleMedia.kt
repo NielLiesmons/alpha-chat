@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -124,7 +123,7 @@ internal object ViewBubbleMedia {
         val play = TextView(host.context).apply {
             text = "▶"
             setTextColor(ViewChatUi.whiteAlpha(0.85f))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            ViewChatUi.setTextSizeSp(this, 20f)
             gravity = Gravity.CENTER
             setBackgroundColor(0x26000000)
         }
@@ -137,7 +136,7 @@ internal object ViewBubbleMedia {
             TextView(host.context).apply {
                 text = label
                 setTextColor(ViewChatUi.whiteAlpha(0.85f))
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+                ViewChatUi.setTextSizeSp(this, 14f)
                 typeface = Typeface.DEFAULT
                 setPadding(
                     ViewChatUi.dp(context, 10f),

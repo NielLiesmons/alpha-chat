@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.sp
 import com.polli.ui.components.ShellDivider
 import com.polli.ui.theme.PolliColors
 import com.polli.ui.theme.PolliDimens
+import com.polli.ui.theme.PolliFontFamily
 import com.polli.ui.theme.accent
 
 /** Centered day separator pill — white8 fill, white66 label. */
@@ -51,6 +52,7 @@ fun ChatDayMarkerPill(
                     ),
             style =
                 TextStyle(
+                    fontFamily = PolliFontFamily,
                     fontSize = PolliDimens.ChatFeedDayPillFontSize,
                     fontWeight = FontWeight.Medium,
                     lineHeight = PolliDimens.ChatFeedDayPillFontSize,
@@ -90,6 +92,7 @@ fun ChatNewMessagesPill(
                 color = PolliColors.White,
                 style =
                     TextStyle(
+                        fontFamily = PolliFontFamily,
                         fontSize = PolliDimens.ChatFeedNewPillFontSize,
                         fontWeight = FontWeight.Medium,
                         lineHeight = PolliDimens.ChatFeedNewPillFontSize,

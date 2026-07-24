@@ -158,10 +158,8 @@ class PolliConversationAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BaseHolder {
-        val maxPx =
-            with(parent.resources.displayMetrics) {
-                (maxBubbleWidth.value * density).toInt()
-            }
+        // Design-dp lane × baseline density × app UI scale (same path as ViewChatUi.dp).
+        val maxPx = ViewChatUi.dp(parent.context, maxBubbleWidth.value)
         return when (viewType) {
             TYPE_DAY ->
                 DayHolder(

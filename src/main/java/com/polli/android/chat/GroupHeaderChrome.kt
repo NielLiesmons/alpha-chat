@@ -57,7 +57,6 @@ private val TAB_SELECTED_HEIGHT = PolliDimens.TabButtonHeight
 private val TAB_UNSELECTED_HEIGHT = PolliDimens.TabButtonUnselectedHeight
 private val TAB_SELECTED_FONT = 14.5.sp
 private val TAB_UNSELECTED_FONT = 13.sp
-private val TAB_SEARCH_FONT = 11.sp
 private val TAB_SELECTED_H_PADDING = PolliDimens.TabButtonHPadding
 private val TAB_UNSELECTED_H_PADDING = PolliDimens.TabButtonUnselectedHPadding
 private val TAB_SELECTED_CORNER = 17.dp
@@ -296,19 +295,16 @@ private fun ChatHeaderSearchTabPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val height = if (selected) TAB_SELECTED_HEIGHT else TAB_UNSELECTED_HEIGHT
-    val startPad = if (selected) TAB_SELECTED_H_PADDING else TAB_UNSELECTED_H_PADDING
-    val endPad = 16.dp
-    val corner = if (selected) TAB_SELECTED_CORNER else TAB_UNSELECTED_CORNER
-    val shape = RoundedCornerShape(corner)
+    val size = if (selected) TAB_SELECTED_HEIGHT else TAB_UNSELECTED_HEIGHT
+    val shape = CircleShape
     val interaction = remember { MutableInteractionSource() }
-    val iconColor = if (selected) PolliColors.White else PolliColors.White66
-    val labelColor = PolliColors.White33
+    // Match home search glyph: White33 at rest, White when selected.
+    val iconColor = if (selected) PolliColors.White else PolliColors.White33
 
-    Row(
+    Box(
         modifier =
             modifier
-                .height(height)
+                .size(size)
                 .clip(shape)
                 .then(
                     if (selected) {
@@ -323,22 +319,13 @@ private fun ChatHeaderSearchTabPill(
                     interactionSource = interaction,
                     indication = null,
                     onClick = onClick,
-                )
-                .padding(start = startPad, end = endPad),
-        verticalAlignment = Alignment.CenterVertically,
+                ),
+        contentAlignment = Alignment.Center,
     ) {
         PolliIcon(
             icon = PolliIconName.Search,
             size = PolliDimens.HomeSearchGlyphSize,
             color = iconColor,
-        )
-        Spacer(Modifier.width(PolliDimens.HomeSearchGapAfterGlyph))
-        Text(
-            text = "Search",
-            color = labelColor,
-            fontSize = if (selected) TAB_SELECTED_FONT else TAB_UNSELECTED_FONT,
-            fontWeight = FontWeight.Medium,
-            maxLines = 1,
         )
     }
 }
@@ -427,6 +414,7 @@ private fun ChatHeaderTabPill(
         Text(
             text = label,
             color = if (selected) PolliColors.White else PolliColors.White66,
+            fontFamily = com.polli.ui.theme.PolliFontFamily,
             fontSize = fontSize,
             fontWeight = FontWeight.Medium,
             maxLines = 1,

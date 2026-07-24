@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -51,7 +50,7 @@ internal class ViewVoiceBubble(context: Context) : LinearLayout(context) {
             playIcon,
             FrameLayout.LayoutParams(ViewChatUi.dp(context, 14f), ViewChatUi.dp(context, 14f), Gravity.CENTER),
         )
-        timeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+        ViewChatUi.setTextSizeSp(timeLabel, 12f)
         timeLabel.gravity = Gravity.END
         val timeW = ViewChatUi.dp(context, 36f)
         addView(playButton, LayoutParams(playSize, playSize))

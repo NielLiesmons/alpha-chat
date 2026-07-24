@@ -32,8 +32,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
+import com.polli.android.ui.PolliSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -378,10 +377,9 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
                                 color = PolliColors.White85,
                                 modifier = Modifier.weight(1f),
                             )
-                            Switch(
+                            PolliSwitch(
                                 checked = enforceE2ee,
                                 onCheckedChange = { enforceE2ee = it },
-                                colors = SwitchDefaults.colors(checkedThumbColor = PolliColors.White),
                             )
                         }
 

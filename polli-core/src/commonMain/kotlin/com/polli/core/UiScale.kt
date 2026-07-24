@@ -3,13 +3,11 @@ package com.polli.core
 /** UI scale presets — mirrors [com.polli.domain.prefs.UiScalePreset]. */
 enum class UiScalePreset(val factor: Float, val label: String) {
     Small(0.85f, "Small"),
-    Step2(0.89f, ""),
-    Step3(0.93f, ""),
-    Step4(0.97f, ""),
-    Normal(1.0f, "Normal"),
-    Step6(1.03f, ""),
-    Step7(1.06f, ""),
-    Step8(1.09f, ""),
+    Step2(0.90f, ""),
+    Step3(0.95f, ""),
+    Normal(1.00f, "Normal"),
+    Step5(1.04f, ""),
+    Step6(1.08f, ""),
     Large(1.12f, "Large"),
 }
 

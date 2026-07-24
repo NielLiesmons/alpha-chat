@@ -27,8 +27,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
+import com.polli.android.ui.PolliSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -252,10 +251,9 @@ class ProxySettingsActivity : BaseComposeActivity(), DcEventCenter.DcEventDelega
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f),
                     )
-                    Switch(
+                    PolliSwitch(
                         checked = proxyEnabled,
                         onCheckedChange = { onToggle(it) },
-                        colors = SwitchDefaults.colors(checkedThumbColor = PolliColors.White),
                     )
                 }
                 ShellDivider()
