@@ -31,6 +31,7 @@ import coil.compose.AsyncImage
 import com.polli.android.data.engine.PolliRepositories
 import com.polli.core.chat.ChatMediaFilter
 import com.polli.android.BaseComposeActivity
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.settings.AppPrefs
 import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliTheme
@@ -51,7 +52,7 @@ class ChatAllMediaActivity : BaseComposeActivity() {
                     chatId = chatId,
                     onBack = { finish() },
                     onOpenMessage = { msgId ->
-                        startActivity(MediaPreviewActivity.intent(this, msgId))
+                        PolliNavTransitions.start(this, MediaPreviewActivity.intent(this, msgId))
                     },
                 )
             }
@@ -117,7 +118,7 @@ fun ChatAllMediaScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black),
+            .background(PolliColors.Background),
     ) {
         Row(
             modifier = Modifier
@@ -129,7 +130,7 @@ fun ChatAllMediaScreen(
             RoundBackButton(onClick = onBack)
             Text(
                 "All media",
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(start = 12.dp),
             )
@@ -154,7 +155,7 @@ fun GalleryThumb(msgId: Int, onClick: () -> Unit, modifier: Modifier = Modifier)
         modifier = modifier
             .aspectRatio(1f)
             .clip(RoundedCornerShape(8.dp))
-            .background(PolliColors.Gray33)
+            .background(PolliColors.Foreground33)
             .clickable(onClick = onClick),
     ) {
         if (file != null) {
@@ -185,11 +186,11 @@ fun MediaListRow(msgId: Int, onClick: () -> Unit, modifier: Modifier = Modifier)
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(PolliColors.Gray33)
+            .background(PolliColors.Foreground33)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = PolliColors.White85, modifier = Modifier.weight(1f))
+        Text(label, color = PolliColors.Text, modifier = Modifier.weight(1f))
     }
 }

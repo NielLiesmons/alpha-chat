@@ -39,13 +39,16 @@ import androidx.compose.ui.unit.dp
 import com.b44t.messenger.DcContact
 import com.polli.android.BaseComposeActivity
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.settings.AccentPreset
 import com.polli.android.settings.AppPrefs
+import com.polli.android.settings.ThemeMode
 import com.polli.android.ui.PolliSwitch
 import com.polli.android.ui.UiScaleSlider
 import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliDimens
 import com.polli.android.theme.PolliTheme
+import com.polli.android.theme.accent
 import com.polli.android.ui.PolliAvatar
 import com.polli.android.ui.AppInsets
 import com.polli.android.ui.AppModal
@@ -71,8 +74,12 @@ class ProfilesActivity : BaseComposeActivity() {
                     onThemeChanged = { themeRevision++ },
                     onBack = { finish() },
                     onEditProfile = {
-                        startActivity(ProfileEditActivity.intent(this@ProfilesActivity))
+                        PolliNavTransitions.start(
+                            this@ProfilesActivity,
+                            ProfileEditActivity.intent(this@ProfilesActivity),
+                        )
                     },
+                    onNotesClick = { AppNav.openNotesList(this@ProfilesActivity) },
                     initialChatSettingsOpen = showChatSettings,
                     onChatSettingsConsumed = { showChatSettings = false },
                 )
@@ -94,6 +101,7 @@ fun ProfilesScreen(
     onThemeChanged: () -> Unit = {},
     onBack: () -> Unit,
     onEditProfile: () -> Unit,
+    onNotesClick: () -> Unit = {},
     initialChatSettingsOpen: Boolean = false,
     onChatSettingsConsumed: () -> Unit = {},
 ) {
@@ -104,6 +112,7 @@ fun ProfilesScreen(
     val addr = dc.getConfig(EngineBridge.CONFIG_CONFIGURED_ADDRESS)
     var showAppearanceModal by remember { mutableStateOf(false) }
     var showChatSettingsModal by remember { mutableStateOf(false) }
+    var showFilesComingSoon by remember { mutableStateOf(false) }
     LaunchedEffect(initialChatSettingsOpen) {
         if (initialChatSettingsOpen) {
             showChatSettingsModal = true
@@ -138,8 +147,20 @@ fun ProfilesScreen(
             ShellDivider(screenPad = 0.dp)
 
             SettingsRowItem(
+                title = "Notes",
+                description = "Personal notes and saved messages",
+                onClick = onNotesClick,
+            )
+            ShellDivider(screenPad = 0.dp)
+            SettingsRowItem(
+                title = "Files",
+                description = "Your personal drive — coming soon",
+                onClick = { showFilesComingSoon = true },
+            )
+            ShellDivider(screenPad = 0.dp)
+            SettingsRowItem(
                 title = "Appearance",
-                description = "${prefs.accentPreset.label} · ${prefs.uiScalePreset.displayLabel}",
+                description = "${prefs.themeMode.label} · ${prefs.accentPreset.label} · ${prefs.uiScalePreset.displayLabel}",
                 onClick = { showAppearanceModal = true },
             )
             ShellDivider(screenPad = 0.dp)
@@ -152,7 +173,7 @@ fun ProfilesScreen(
 
             Text(
                 "Accounts",
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.padding(start = 14.dp, top = 16.dp, bottom = 8.dp),
             )
@@ -174,7 +195,7 @@ fun ProfilesScreen(
                         dcContext = acc,
                     )
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text(name, color = PolliColors.White66, style = MaterialTheme.typography.bodyMedium)
+                    Text(name, color = PolliColors.Text66, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
@@ -184,10 +205,10 @@ fun ProfilesScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.TopCenter)
-                .background(PolliColors.Black.copy(alpha = 0.85f))
+                .background(PolliColors.Overlay66)
                 .border(
                     width = PolliDimens.ShellBorderWidth,
-                    color = PolliColors.White8,
+                    color = PolliColors.Text8,
                     shape = RoundedCornerShape(0.dp),
                 )
                 .padding(top = headerTop, start = 14.dp, end = 14.dp, bottom = 9.dp),
@@ -214,6 +235,14 @@ fun ProfilesScreen(
             onDismiss = { showChatSettingsModal = false },
         )
     }
+    if (showFilesComingSoon) {
+        AppModal(
+            onDismiss = { showFilesComingSoon = false },
+            title = "Files",
+            description = "Personal files and drive access will live here — coming soon.",
+            hazeState = hazeState,
+        ) {}
+    }
 }
 
 @Composable
@@ -225,13 +254,29 @@ private fun AppearanceSettingsModal(
 ) {
     var scale by remember { mutableStateOf(prefs.uiScalePreset) }
     var accentPreset by remember { mutableStateOf(prefs.accentPreset) }
+    var themeMode by remember { mutableStateOf(prefs.themeMode) }
     var sigilOnly by remember { mutableStateOf(prefs.sigilOnlyMode) }
     AppModal(
         onDismiss = onDismiss,
         title = "Appearance",
-        description = "Accent color, UI scale, and avatar display.",
+        description = "Theme, accent color, UI scale, and avatar display.",
         hazeState = hazeState,
     ) {
+        ModalSectionLabel("Theme")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ThemeMode.entries.forEach { mode ->
+                ThemeModeChip(
+                    label = mode.label,
+                    selected = themeMode == mode,
+                    onClick = {
+                        themeMode = mode
+                        prefs.themeMode = mode
+                        onChanged()
+                    },
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
         ModalSectionLabel("Accent color")
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             AccentPreset.entries.forEach { preset ->
@@ -269,6 +314,31 @@ private fun AppearanceSettingsModal(
             },
         )
         Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun ThemeModeChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val bg = if (selected) accent().solid else PolliColors.Foreground66
+    val fg = if (selected) PolliColors.White else PolliColors.Text
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .border(
+                width = PolliDimens.ShellBorderWidth,
+                color = if (selected) accent().solid else PolliColors.Border,
+                shape = RoundedCornerShape(10.dp),
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = fg, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -329,7 +399,7 @@ private fun AccentSwatch(
     onClick: () -> Unit,
 ) {
     val palette = remember(preset) { AccentThemes.palette(preset) }
-    val borderColor = if (selected) PolliColors.White else PolliColors.White16
+    val borderColor = if (selected) PolliColors.White else PolliColors.Text16
     val borderWidth = if (selected) 2.dp else 1.dp
     Box(
         modifier = Modifier
@@ -358,10 +428,10 @@ private fun SettingsToggleRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, color = PolliColors.White85, style = MaterialTheme.typography.bodyMedium)
+            Text(title, color = PolliColors.Text, style = MaterialTheme.typography.bodyMedium)
             Text(
                 subtitle,
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp),
             )
@@ -382,8 +452,8 @@ private fun SettingsRowItem(
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 14.dp),
     ) {
-        Text(title, color = PolliColors.White85, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
-        Text(description, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
+        Text(title, color = PolliColors.Text, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
+        Text(description, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
@@ -398,8 +468,8 @@ private fun ActiveProfileCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(PolliColors.Gray)
-            .border(PolliDimens.ShellBorderWidth, PolliColors.ShellBorder, RoundedCornerShape(16.dp))
+            .background(PolliColors.Foreground)
+            .border(PolliDimens.ShellBorderWidth, PolliColors.Border, RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(16.dp),
     ) {
@@ -410,9 +480,9 @@ private fun ActiveProfileCard(
             contactId = DcContact.DC_CONTACT_ID_SELF,
         )
         Spacer(modifier = Modifier.height(12.dp))
-        Text(name, color = PolliColors.White85, style = MaterialTheme.typography.titleMedium)
+        Text(name, color = PolliColors.Text, style = MaterialTheme.typography.titleMedium)
         if (subtitle.isNotBlank()) {
-            Text(subtitle, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall)
+            Text(subtitle, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

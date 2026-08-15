@@ -46,8 +46,8 @@ fun ChatMediaBrowser(
         if (showFilterTabs) {
             ScrollableTabRow(
                 selectedTabIndex = selectedFilterIndex,
-                containerColor = PolliColors.Black,
-                contentColor = PolliColors.White85,
+                containerColor = PolliColors.Background,
+                contentColor = PolliColors.Text,
                 edgePadding = 16.dp,
             ) {
                 ChatMediaFilter.entries.forEachIndexed { index, item ->
@@ -65,7 +65,7 @@ fun ChatMediaBrowser(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("No ${filter.label.lowercase()}", color = PolliColors.White33)
+                Text("No ${filter.label.lowercase()}", color = PolliColors.Text33)
             }
         } else if (filter.isGrid) {
             LazyVerticalGrid(

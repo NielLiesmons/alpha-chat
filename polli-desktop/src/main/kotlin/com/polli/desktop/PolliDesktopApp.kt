@@ -27,7 +27,6 @@ import com.polli.ui.components.PolliPrimaryButton
 import com.polli.ui.components.ProfileAvatar
 import com.polli.ui.components.RoundBackButton
 import com.polli.ui.components.SelfAvatar
-import com.polli.ui.home.HomeNote
 import com.polli.ui.screens.AccountSetupScreen
 import com.polli.ui.screens.ArchiveScreen
 import com.polli.ui.screens.HomeScreen
@@ -139,7 +138,7 @@ fun PolliDesktopApp(engine: DesktopEngine) {
                             CircularProgressIndicator(color = accent().solid)
                             Text(
                                 "Transferring backup…\nKeep both devices on the same Wi‑Fi network.",
-                                color = PolliColors.White33,
+                                color = PolliColors.Text33,
                                 modifier = Modifier.padding(top = 16.dp),
                             )
                         }
@@ -199,14 +198,12 @@ fun PolliDesktopApp(engine: DesktopEngine) {
                                 profileName = engine.initialDisplayName().ifBlank { "Profile" },
                                 profileSeed = engine.profileSeed().ifBlank { "me" },
                                 chatRepository = engine.repository,
-                                notes = emptyList<HomeNote>(),
                                 onProfileClick = { navigate(MainRoute.Profiles) },
                                 onPlusClick = { navigate(MainRoute.NewConversation) },
                                 onChatClick = { navigate(MainRoute.Chat(it)) },
                                 onChannelClick = { navigate(MainRoute.Chat(it)) },
                                 onArchiveClick = { navigate(MainRoute.Archive) },
                                 onNewNote = { navigate(MainRoute.NoteEditor(msgId = null)) },
-                                onOpenNote = { navigate(MainRoute.NoteEditor(msgId = it)) },
                                 chatAvatar = { item, size ->
                                     ProfileAvatar(name = item.name, seed = item.colorSeed, size = size)
                                 },
@@ -323,7 +320,7 @@ private fun PlaceholderScreen(
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
                 text = body,
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 modifier = Modifier.padding(horizontal = PolliDimens.HomeBarPadding),
             )
         }
@@ -342,7 +339,7 @@ private fun AdvancedSetupDialog(
 ) {
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Advanced setup", color = PolliColors.White85) },
+        title = { Text("Advanced setup", color = PolliColors.Text) },
         text = {
             Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -365,7 +362,7 @@ private fun AdvancedSetupDialog(
             PolliGhostButton(
                 label = "Manual login",
                 onClick = onManualLogin,
-                color = if (email.isNotBlank() && password.isNotBlank()) PolliColors.White85 else PolliColors.White16,
+                color = if (email.isNotBlank() && password.isNotBlank()) PolliColors.Text else PolliColors.Text16,
             )
         },
         dismissButton = {

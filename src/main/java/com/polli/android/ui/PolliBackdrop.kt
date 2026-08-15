@@ -29,54 +29,50 @@ import dev.chrisbanes.haze.hazeEffect
 /** Dimmed scrim behind modals / expanded search — ~37% black (half the old 75% barrier). */
 val PolliModalBarrier: Color = Color(0x60000000)
 
-private const val FROST_TINT_ALPHA = 0.88f
+/**
+ * Shared frosted chrome for composer, modals, back buttons, overlays.
+ * Tint should be [PolliColors.Foreground66] — keep its 66% alpha (do not bump to opaque).
+ * Dark: `#333`@66%. Light: `#FFF`@66%.
+ */
+fun polliHazeStyle(tint: Color = PolliColors.Foreground66): HazeStyle {
+    val isDark = PolliColors.isDark
+    return HazeStyle(
+        backgroundColor = tint,
+        tints =
+            if (isDark) {
+                listOf(
+                    HazeTint(Color.Black.copy(alpha = 0.22f)),
+                    HazeTint(tint),
+                )
+            } else {
+                listOf(
+                    HazeTint(Color.White.copy(alpha = 0.18f)),
+                    HazeTint(tint),
+                )
+            },
+        blurRadius = 40.dp,
+        noiseFactor = HazeDefaults.noiseFactor,
+    )
+}
 
-/** Shared frosted-glass blur style for Polli chrome surfaces (composer, modals, search bar). */
-fun polliHazeStyle(tint: Color = PolliColors.Gray66): HazeStyle = HazeStyle(
-    backgroundColor = tint.copy(alpha = FROST_TINT_ALPHA),
+/** Darker frost for the home search pill / expanded panel (solid [PolliColors.Foreground]). */
+fun polliSearchPanelHazeStyle(tint: Color = PolliColors.Foreground): HazeStyle = HazeStyle(
+    backgroundColor = tint.copy(alpha = if (PolliColors.isDark) 0.94f else 0.88f),
     tints = listOf(
-        HazeTint(Color.Black.copy(alpha = 0.38f)),
-        HazeTint(tint.copy(alpha = 0.62f)),
-    ),
-    blurRadius = 40.dp,
-    noiseFactor = HazeDefaults.noiseFactor,
-)
-
-/** Darker frost for the home search pill / expanded panel (solid [PolliColors.Gray], not the lighter Gray33 token). */
-fun polliSearchPanelHazeStyle(tint: Color = PolliColors.Gray): HazeStyle = HazeStyle(
-    backgroundColor = tint.copy(alpha = 0.94f),
-    tints = listOf(
-        HazeTint(Color.Black.copy(alpha = 0.58f)),
-        HazeTint(tint.copy(alpha = 0.82f)),
+        HazeTint(Color.Black.copy(alpha = if (PolliColors.isDark) 0.58f else 0.08f)),
+        HazeTint(tint.copy(alpha = if (PolliColors.isDark) 0.82f else 0.9f)),
     ),
     blurRadius = 36.dp,
     noiseFactor = HazeDefaults.noiseFactor,
 )
 
-/**
- * Modal sheet frost — matches zapstore AppModal (gray66 + ~14px backdrop blur).
- * High tint opacity so content does not bleed through when blur is unavailable.
- */
-fun polliModalSheetHazeStyle(tint: Color = PolliColors.Gray66): HazeStyle = HazeStyle(
-    backgroundColor = tint.copy(alpha = 0.96f),
-    tints = listOf(
-        HazeTint(Color.Black.copy(alpha = 0.35f)),
-        HazeTint(tint.copy(alpha = 0.88f)),
-    ),
-    blurRadius = 28.dp,
-    noiseFactor = HazeDefaults.noiseFactor,
-)
+/** Same recipe as [polliHazeStyle] — modals match composer / back buttons. */
+fun polliModalSheetHazeStyle(tint: Color = PolliColors.Foreground66): HazeStyle =
+    polliHazeStyle(tint)
 
-/** Heavier frost for bubble overlay panels so feed text does not bleed through. */
-fun polliOverlayHazeStyle(tint: Color = PolliColors.Gray66): HazeStyle = HazeStyle(
-    backgroundColor = tint.copy(alpha = 0.94f),
-    tints = listOf(
-        HazeTint(Color.Black.copy(alpha = 0.50f)),
-        HazeTint(tint.copy(alpha = 0.72f)),
-    ),
-    blurRadius = 48.dp,
-    noiseFactor = HazeDefaults.noiseFactor,
-)
+/** Same recipe as [polliHazeStyle] — bubble overlays match chrome. */
+fun polliOverlayHazeStyle(tint: Color = PolliColors.Foreground66): HazeStyle =
+    polliHazeStyle(tint)
 
 
 @Composable
@@ -111,8 +107,8 @@ fun PolliScreenScrim(
 fun FrostedChromeSurface(
     modifier: Modifier = Modifier,
     shape: Shape,
-    tint: Color = PolliColors.Gray66,
-    borderColor: Color = PolliColors.ShellBorder,
+    tint: Color = PolliColors.Foreground66,
+    borderColor: Color = PolliColors.Border,
     hazeState: HazeState? = null,
     hazeStyle: HazeStyle? = null,
     content: @Composable BoxScope.() -> Unit,
@@ -144,8 +140,8 @@ fun FrostedCircleButton(
     onClick: () -> Unit,
     hazeState: HazeState?,
     modifier: Modifier = Modifier,
-    tint: Color = PolliColors.Gray66,
-    borderColor: Color = PolliColors.ShellBorder,
+    tint: Color = PolliColors.Foreground66,
+    borderColor: Color = PolliColors.Border,
     content: @Composable BoxScope.() -> Unit,
 ) {
     FrostedChromeSurface(

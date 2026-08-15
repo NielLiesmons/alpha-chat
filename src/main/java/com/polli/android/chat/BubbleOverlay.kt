@@ -57,7 +57,7 @@ import com.polli.android.ui.AppInsets
 import com.polli.android.ui.FrostedChromeSurface
 import com.polli.android.ui.PolliAvatar
 import com.polli.android.ui.PolliModalBarrier
-import com.polli.android.ui.polliOverlayHazeStyle
+import com.polli.android.ui.polliHazeStyle
 import dev.chrisbanes.haze.HazeStyle
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -82,8 +82,6 @@ private val PlusColumnWidth = 44.dp
 /** Clearance between actions panel and reactions row when stacked. */
 private val StackGap = 28.dp
 private val EdgePad = 16.dp
-private val OverlayShellBg = PolliColors.Gray66
-private val OverlayShellBorder = PolliColors.ShellBorder
 private val ActionRowVPad = 6.dp
 private val ActionIconSize = 16.dp
 private val ActionFontSize = 13.5.sp
@@ -115,7 +113,8 @@ fun BubbleOverlayHost(
     BackHandler(onBack = onDismiss)
 
     val emojiScroll = rememberScrollState()
-    val overlayHazeStyle = remember { polliOverlayHazeStyle(OverlayShellBg) }
+    val frostTint = PolliColors.Foreground66
+    val overlayHazeStyle = remember(PolliColors.isDark, frostTint) { polliHazeStyle(frostTint) }
     val reactionsTapBlock = remember { MutableInteractionSource() }
     val actionsTapBlock = remember { MutableInteractionSource() }
     val density = LocalDensity.current
@@ -328,8 +327,8 @@ private fun ReactionsPanel(
                     onClick = {},
                 ),
         shape = ReactionsPanelShape,
-        tint = OverlayShellBg,
-        borderColor = OverlayShellBorder,
+        tint = PolliColors.Foreground66,
+        borderColor = PolliColors.Border,
         hazeState = null,
         hazeStyle = overlayHazeStyle,
     ) {
@@ -374,7 +373,7 @@ private fun ReactionsPanel(
                             .background(
                                 Brush.horizontalGradient(
                                     0f to Color.Transparent,
-                                    1f to OverlayShellBg,
+                                    1f to PolliColors.Foreground66,
                                 ),
                             ),
                 )
@@ -391,11 +390,11 @@ private fun ReactionsPanel(
                         Modifier
                             .size(PolliDimens.ChatComposerPlusSize)
                             .clip(CircleShape)
-                            .background(PolliColors.White16)
+                            .background(PolliColors.Text16)
                             .clickable(onClick = onOpenEmojiPicker),
                     contentAlignment = Alignment.Center,
                 ) {
-                    PolliIcon(PolliIconName.Plus, 18.dp, PolliColors.White66)
+                    PolliIcon(PolliIconName.Plus, 18.dp, PolliColors.Text66)
                 }
             }
         }
@@ -416,10 +415,10 @@ private fun ActionsPanel(
     FrostedChromeSurface(
         modifier = modifier,
         shape = PanelShape,
-        tint = OverlayShellBg,
-        borderColor = OverlayShellBorder,
+        tint = PolliColors.Foreground66,
+        borderColor = PolliColors.Border,
         hazeState = null,
-        hazeStyle = polliOverlayHazeStyle(OverlayShellBg),
+        hazeStyle = polliHazeStyle(PolliColors.Foreground66),
     ) {
         Column(modifier = Modifier.fillMaxWidth().wrapContentHeight()) {
             if (message.isOutgoing) {
@@ -429,39 +428,39 @@ private fun ActionsPanel(
                 } else {
                     Box(modifier = Modifier.height(SeenByRowHeight))
                 }
-                HorizontalDivider(color = PolliColors.White8)
+                HorizontalDivider(color = PolliColors.Text8)
             }
             OverlayActionRow(
                 label = stringResource(R.string.notify_reply_button),
                 polliIcon = PolliIconName.Reply,
                 onClick = onReply,
             )
-            HorizontalDivider(color = PolliColors.White8)
+            HorizontalDivider(color = PolliColors.Text8)
             OverlayActionRow(
                 label = "Forward",
                 iconRes = R.drawable.ic_forward_white_24dp,
                 onClick = onForward,
             )
-            HorizontalDivider(color = PolliColors.White8)
+            HorizontalDivider(color = PolliColors.Text8)
             OverlayActionRow(
                 label = "Pin",
                 polliIcon = PolliIconName.Pin,
                 enabled = false,
                 onClick = {},
             )
-            HorizontalDivider(color = PolliColors.White8)
+            HorizontalDivider(color = PolliColors.Text8)
             OverlayActionRow(
                 label = "Report",
                 polliIcon = PolliIconName.Alert,
                 onClick = onReport,
             )
-            HorizontalDivider(color = PolliColors.White8)
+            HorizontalDivider(color = PolliColors.Text8)
             OverlayActionRow(
                 label = stringResource(R.string.info),
                 polliIcon = PolliIconName.Info,
                 onClick = onDetails,
             )
-            HorizontalDivider(color = PolliColors.White8)
+            HorizontalDivider(color = PolliColors.Text8)
             OverlayActionRow(
                 label = stringResource(R.string.delete),
                 polliIcon = PolliIconName.Delete,
@@ -503,7 +502,7 @@ private fun SeenByRow(readers: List<ReadReceiptUser>) {
         Spacer(Modifier.width(10.dp))
         Text(
             text = label,
-            color = PolliColors.White66,
+            color = PolliColors.Text66,
             fontSize = 14.sp,
             maxLines = 1,
         )
@@ -519,8 +518,8 @@ private fun OverlayActionRow(
     iconRes: Int? = null,
 ) {
     val alpha = if (enabled) 1f else 0.45f
-    val iconColor = PolliColors.White66.copy(alpha = PolliColors.White66.alpha * alpha)
-    val labelColor = PolliColors.White85.copy(alpha = alpha)
+    val iconColor = PolliColors.Text66.copy(alpha = PolliColors.Text66.alpha * alpha)
+    val labelColor = PolliColors.Text.copy(alpha = alpha)
     Row(
         modifier =
             Modifier

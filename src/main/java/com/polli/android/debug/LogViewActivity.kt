@@ -143,7 +143,7 @@ private fun LogViewScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop() + 8.dp),
     ) {
         Row(
@@ -154,7 +154,7 @@ private fun LogViewScreen(
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 stringResource(R.string.pref_view_log),
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
@@ -179,7 +179,7 @@ private fun LogViewScreen(
             SelectionContainer {
                 Text(
                     logText,
-                    color = PolliColors.White85,
+                    color = PolliColors.Text,
                     fontFamily = FontFamily.Monospace,
                     fontSize = textSizeSp.sp,
                 )
@@ -200,7 +200,7 @@ private fun LogMenu(
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.White85)
+            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.Text)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.menu_share)) }, onClick = { open = false; onShare() })

@@ -42,6 +42,7 @@ import com.b44t.messenger.DcMsg
 import com.polli.android.BaseComposeActivity
 import com.polli.android.icons.PolliIcon
 import com.polli.android.icons.PolliIconName
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.newchat.GroupCreateActivity
 import com.polli.android.settings.AppPrefs
 import com.polli.android.theme.PolliColors
@@ -72,8 +73,10 @@ class MediaPreviewActivity : BaseComposeActivity() {
                             msgId = msgId,
                             onBack = { finish() },
                             onOpenAllMedia = { chatId ->
-                                startActivity(ChatAllMediaActivity.intent(this, chatId))
-                                finish()
+                                PolliNavTransitions.startReplacing(
+                                    this,
+                                    ChatAllMediaActivity.intent(this, chatId),
+                                )
                             },
                         )
                     }
@@ -84,8 +87,10 @@ class MediaPreviewActivity : BaseComposeActivity() {
                             editChatId = editChatId,
                             onBack = { finish() },
                             onEditAvatar = {
-                                startActivity(GroupCreateActivity.intentEdit(this, editChatId))
-                                finish()
+                                PolliNavTransitions.startReplacing(
+                                    this,
+                                    GroupCreateActivity.intentEdit(this, editChatId),
+                                )
                             },
                         )
                     }
@@ -93,10 +98,10 @@ class MediaPreviewActivity : BaseComposeActivity() {
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(PolliColors.Black),
+                                .background(PolliColors.Background),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("Media unavailable", color = PolliColors.White33)
+                            Text("Media unavailable", color = PolliColors.Text33)
                         }
                     }
                 }
@@ -150,10 +155,10 @@ fun MediaPreviewScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(PolliColors.Black),
+                .background(PolliColors.Background),
             contentAlignment = Alignment.Center,
         ) {
-            Text("Media unavailable", color = PolliColors.White33)
+            Text("Media unavailable", color = PolliColors.Text33)
         }
         return
     }
@@ -168,7 +173,7 @@ fun MediaPreviewScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black),
+            .background(PolliColors.Background),
     ) {
         Row(
             modifier = Modifier
@@ -180,7 +185,7 @@ fun MediaPreviewScreen(
             RoundBackButton(onClick = onBack)
             Text(
                 text = "${pagerState.currentPage + 1} / ${msgIds.size}",
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier
                     .weight(1f)
@@ -190,13 +195,13 @@ fun MediaPreviewScreen(
                 val id = msgIds[pagerState.currentPage]
                 EngineBridge.openForViewOrShare(context, id, Intent.ACTION_SEND)
             }) {
-                PolliIcon(PolliIconName.Options, 22.dp, PolliColors.White85)
+                PolliIcon(PolliIconName.Options, 22.dp, PolliColors.Text)
             }
             IconButton(onClick = {
                 val id = msgIds[pagerState.currentPage]
                 saveMessageToDisk(context as Activity, id)
             }) {
-                PolliIcon(PolliIconName.ArrowDown, 22.dp, PolliColors.White85)
+                PolliIcon(PolliIconName.ArrowDown, 22.dp, PolliColors.Text)
             }
         }
 
@@ -228,7 +233,7 @@ private fun AvatarPreviewScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black),
+            .background(PolliColors.Background),
     ) {
         Row(
             modifier = Modifier
@@ -240,7 +245,7 @@ private fun AvatarPreviewScreen(
             RoundBackButton(onClick = onBack)
             Text(
                 text = title,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier
                     .weight(1f)
@@ -271,7 +276,7 @@ private fun MediaPage(
 
     if (!msg.isOk || !msg.hasFile()) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("Media unavailable", color = PolliColors.White33)
+            Text("Media unavailable", color = PolliColors.Text33)
         }
         return
     }
@@ -298,7 +303,7 @@ private fun MediaPage(
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize(),
             )
-            Text("▶ Tap to play", color = PolliColors.White85)
+            Text("▶ Tap to play", color = PolliColors.Text)
         }
     } else {
         AndroidView(

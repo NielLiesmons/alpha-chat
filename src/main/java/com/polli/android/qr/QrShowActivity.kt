@@ -207,7 +207,7 @@ private fun QrShowContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop() + 8.dp)
             .padding(bottom = AppInsets.navigationBarBottom() + 24.dp),
     ) {
@@ -218,14 +218,14 @@ private fun QrShowContent(
             RoundBackButton(onClick = onBack)
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, color = PolliColors.White85, style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                Text(title, color = PolliColors.Text, style = MaterialTheme.typography.titleLarge, maxLines = 1)
                 if (subtitle.isNotEmpty()) {
-                    Text(subtitle, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall)
+                    Text(subtitle, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall)
                 }
             }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.White85)
+                    Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.Text)
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(

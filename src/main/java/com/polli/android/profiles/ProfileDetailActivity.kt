@@ -27,6 +27,7 @@ import com.polli.android.HomeRelayingActivity
 import com.polli.android.media.ChatAllMediaActivity
 import com.polli.android.media.MediaPreviewActivity
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.newchat.GroupCreateActivity
 import com.polli.android.settings.AppPrefs
 import com.polli.android.theme.PolliTheme
@@ -102,14 +103,16 @@ class ProfileDetailActivity : BaseAppCompatComposeActivity(), DcEventCenter.DcEv
                     onSendMessageClick = { sendMessage(state.contactId) },
                     onIntroducedByClick = {
                         if (state.introducedByContactId != 0) {
-                            startActivity(intentContact(this, state.introducedByContactId))
+                            PolliNavTransitions.start(
+                                this,
+                                intentContact(this, state.introducedByContactId),
+                            )
                         }
                     },
                     onMemberClick = { contactId -> onMemberClicked(contactId, state) },
                     onMemberLongClick = { contactId -> onMemberLongClicked(contactId, state) },
                     onSharedChatClick = { chatId ->
-                        startActivity(AppNav.chatIntent(this, chatId))
-                        finish()
+                        PolliNavTransitions.startReplacing(this, AppNav.chatIntent(this, chatId))
                     },
                     onStatusLongClick = {
                         val text = state.statusText.orEmpty()
@@ -213,7 +216,10 @@ class ProfileDetailActivity : BaseAppCompatComposeActivity(), DcEventCenter.DcEv
                 true
             }
             R.id.menu_clone -> {
-                startActivity(GroupCreateActivity.intentClone(this, state.chatId))
+                PolliNavTransitions.start(
+                    this,
+                    GroupCreateActivity.intentClone(this, state.chatId),
+                )
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -231,7 +237,7 @@ class ProfileDetailActivity : BaseAppCompatComposeActivity(), DcEventCenter.DcEv
             contactId == DcContact.DC_CONTACT_ID_ADD_MEMBER -> addMembers(state.chatId)
             contactId == DcContact.DC_CONTACT_ID_QR_INVITE -> qrInvite(state.chatId)
             contactId > DcContact.DC_CONTACT_ID_LAST_SPECIAL -> {
-                startActivity(intentContact(this, contactId))
+                PolliNavTransitions.start(this, intentContact(this, contactId))
             }
         }
     }
@@ -288,7 +294,8 @@ class ProfileDetailActivity : BaseAppCompatComposeActivity(), DcEventCenter.DcEv
     }
 
     private fun qrInvite(chatId: Int) {
-        startActivity(
+        PolliNavTransitions.start(
+            this,
             Intent(this, QrShowActivity::class.java).apply {
                 putExtra(QrShowActivity.CHAT_ID, chatId)
             },
@@ -298,13 +305,12 @@ class ProfileDetailActivity : BaseAppCompatComposeActivity(), DcEventCenter.DcEv
     private fun sendMessage(contactId: Int) {
         val chatId = dcContext.createChatByContactId(contactId)
         if (chatId != 0) {
-            startActivity(AppNav.chatIntent(this, chatId))
-            finish()
+            PolliNavTransitions.startReplacing(this, AppNav.chatIntent(this, chatId))
         }
     }
 
     private fun openAllMedia(chatId: Int) {
-        startActivity(ChatAllMediaActivity.intent(this, chatId))
+        PolliNavTransitions.start(this, ChatAllMediaActivity.intent(this, chatId))
     }
 
     private fun onEnlargeAvatar(state: ProfileDetailUiState) {
@@ -324,7 +330,8 @@ class ProfileDetailActivity : BaseAppCompatComposeActivity(), DcEventCenter.DcEv
         val file = File(profileImagePath)
         if (enlarge && file.exists()) {
             val type = "image/" + profileImagePath.substringAfterLast('.', "jpeg")
-            startActivity(
+            PolliNavTransitions.start(
+                this,
                 MediaPreviewActivity.intentAvatar(
                     this,
                     file = file,
@@ -403,7 +410,7 @@ class ProfileDetailActivity : BaseAppCompatComposeActivity(), DcEventCenter.DcEv
 
     private fun onEditName(state: ProfileDetailUiState) {
         if (state.isMultiUser) {
-            startActivity(GroupCreateActivity.intentEdit(this, state.chatId))
+            PolliNavTransitions.start(this, GroupCreateActivity.intentEdit(this, state.chatId))
             return
         }
         val contact = dcContext.getContact(state.contactId)

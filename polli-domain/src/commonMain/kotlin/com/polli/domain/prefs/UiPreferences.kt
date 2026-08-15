@@ -4,6 +4,7 @@ interface UiPreferences {
     val uiScalePreset: UiScalePreset
     val respectSystemScale: Boolean
     val accentPreset: AccentPreset
+    val themeMode: ThemeMode
 
     fun effectiveScale(systemFontScale: Float): Float = uiScalePreset.factor
 }

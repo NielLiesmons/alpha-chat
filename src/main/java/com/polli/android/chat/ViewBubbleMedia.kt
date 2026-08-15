@@ -122,7 +122,7 @@ internal object ViewBubbleMedia {
         frame.addView(image, FrameLayout.LayoutParams(contentWidthPx, heightPx, Gravity.CENTER))
         val play = TextView(host.context).apply {
             text = "▶"
-            setTextColor(ViewChatUi.whiteAlpha(0.85f))
+            setTextColor(ViewChatUi.whiteAlpha(1f))
             ViewChatUi.setTextSizeSp(this, 20f)
             gravity = Gravity.CENTER
             setBackgroundColor(0x26000000)
@@ -135,7 +135,7 @@ internal object ViewBubbleMedia {
         val chip =
             TextView(host.context).apply {
                 text = label
-                setTextColor(ViewChatUi.whiteAlpha(0.85f))
+                setTextColor(ViewChatUi.whiteAlpha(1f))
                 ViewChatUi.setTextSizeSp(this, 14f)
                 typeface = Typeface.DEFAULT
                 setPadding(

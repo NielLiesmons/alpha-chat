@@ -35,7 +35,7 @@ fun SelfAvatar(
             modifier
                 .size(size)
                 .clip(CircleShape)
-                .background(PolliColors.Gray33)
+                .background(PolliColors.Foreground33)
                 .then(clickMod),
         contentAlignment = Alignment.Center,
     ) {

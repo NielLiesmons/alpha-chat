@@ -111,6 +111,14 @@ object PolliDimens {
     val ChatComposerSendSize = 33.dp
     val ChatComposerFieldGap = 8.dp
 
+    /** Floating home bottom nav — same float insets as the chat composer dock. */
+    val HomeBottomNavHeight = 52.dp
+    val HomeBottomNavHPadding = ChatComposerDockHPadding
+    val HomeBottomNavBottomMin = ChatComposerDockBottomMin
+    val HomeBottomNavClearanceExtra = ChatComposerDockClearanceExtra
+    val HomeBottomNavInnerPad = 4.dp
+    val HomeBottomNavSegmentRadius = 999.dp
+
     val ScrollFadeBottom = 14.dp
     val ScrollFadeTop = 40.dp
     /** Extra reach of chat feed top edge gradient below the header zone. */
@@ -139,6 +147,9 @@ object PolliDimens {
     val ModalTitleDescGap = 10.dp
 
     val DetailBackButtonSize = 36.dp
+    /** Chat-header back chevron — exact size used by [RoundBackButton] everywhere. */
+    val DetailBackIconSize = 20.dp
+    val DetailBackIconEndPadding = 3.dp
     val ProfileCardWidth = 272.dp
 
     /** Title row + tab row below status bar (status bar added separately in ChatScreen). */

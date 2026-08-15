@@ -184,6 +184,17 @@
             android:exported="false" />
 
         <activity
+            android:name="com.polli.android.notes.NotesListActivity"
+            android:theme="@style/Polli.NoActionBar"
+            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+            android:parentActivityName="com.polli.android.HomeActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.polli.android.HomeActivity" />
+        </activity>
+
+        <activity
             android:name="com.polli.android.notes.NoteEditorActivity"
             android:theme="@style/Polli.NoActionBar"
             android:windowSoftInputMode="adjustResize"

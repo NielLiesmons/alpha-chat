@@ -224,7 +224,7 @@ private fun RegistrationScanScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop() + 8.dp),
     ) {
         Row(
@@ -235,7 +235,7 @@ private fun RegistrationScanScreen(
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 title,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
@@ -247,13 +247,13 @@ private fun RegistrationScanScreen(
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text(
                     "\u2780 $sameNetworkHint",
-                    color = PolliColors.White66,
+                    color = PolliColors.Text66,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     "\u2781 ${stringResource(R.string.multidevice_open_settings_on_other_device)}",
-                    color = PolliColors.White66,
+                    color = PolliColors.Text66,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -270,7 +270,7 @@ private fun RegistrationMenu(onPaste: () -> Unit, onTroubleshooting: (() -> Unit
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.White85)
+            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.Text)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(

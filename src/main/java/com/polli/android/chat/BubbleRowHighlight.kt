@@ -18,11 +18,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.polli.android.theme.PolliColors
 
-private val HighlightBandColor = PolliColors.White8
-
-/**
- * Full-width white band behind a bubble row — draws edge-to-edge without changing layout or alignment.
- */
 fun Modifier.messageRowHighlight(visible: Boolean): Modifier = composed {
     val alpha by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
@@ -30,6 +25,7 @@ fun Modifier.messageRowHighlight(visible: Boolean): Modifier = composed {
         label = "rowHighlight",
     )
     if (alpha <= 0.01f) return@composed this
+    val band = PolliColors.Text8
     val screenWidthPx = with(LocalDensity.current) {
         LocalConfiguration.current.screenWidthDp.dp.toPx()
     }
@@ -37,7 +33,7 @@ fun Modifier.messageRowHighlight(visible: Boolean): Modifier = composed {
     onGloballyPositioned { rootX = it.positionInRoot().x }
         .drawBehind {
             drawRect(
-                color = HighlightBandColor.copy(alpha = HighlightBandColor.alpha * alpha),
+                color = band.copy(alpha = band.alpha * alpha),
                 topLeft = Offset(-rootX, 0f),
                 size = Size(screenWidthPx, size.height),
             )

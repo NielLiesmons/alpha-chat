@@ -16,6 +16,7 @@ import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliDimens
 import com.polli.ui.theme.AccentThemes
 import com.polli.ui.theme.ProfileColors
+import androidx.compose.ui.graphics.toArgb
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -62,7 +63,7 @@ internal object ViewChatUi {
     fun authorColor(seed: String): Int {
         val c = ProfileColors.authorNameColor(seed)
         return Color.argb(
-            (c.alpha * 255 * 0.85f).roundToInt().coerceIn(0, 255),
+            (c.alpha * 255).roundToInt().coerceIn(0, 255),
             (c.red * 255).roundToInt(),
             (c.green * 255).roundToInt(),
             (c.blue * 255).roundToInt(),
@@ -96,18 +97,17 @@ internal object ViewChatUi {
 
     fun incomingBubbleBackground(context: Context, isLastInStack: Boolean): GradientDrawable =
         GradientDrawable().apply {
-            // Exact PolliColors.Gray66 = 0xA8333333 (not opaque #666666).
-            setColor(0xA8333333.toInt())
+            setColor(PolliColors.Foreground66.toArgb())
             setCornerRadii(bubbleRadii(outgoing = false, isLastInStack, context))
         }
 
-    /** PolliColors.White66 = 0xA8FFFFFF. */
-    fun white66(): Int = 0xA8FFFFFF.toInt()
+    /** PolliColors.Text66 — theme-aware ink. */
+    fun white66(): Int = PolliColors.Text66.toArgb()
 
-    /** PolliColors.White8 highlight band. */
-    fun white8(): Int = 0x14FFFFFF.toInt()
+    /** PolliColors.Text8 highlight band. */
+    fun white8(): Int = PolliColors.Text8.toArgb()
 
-    fun gray66Color(): Int = 0xA8333333.toInt()
+    fun gray66Color(): Int = PolliColors.Foreground66.toArgb()
 
     private fun bubbleRadii(outgoing: Boolean, isLastInStack: Boolean, context: Context): FloatArray {
         val full = dp(context, PolliDimens.ChatBubbleRadius.value).toFloat()

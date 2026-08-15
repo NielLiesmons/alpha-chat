@@ -199,7 +199,7 @@ fun ChannelStoriesScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .onGloballyPositioned { composerChrome.onRootPositioned(it) },
     ) {
         HorizontalPager(
@@ -265,8 +265,8 @@ fun ChannelStoriesScreen(
                 .background(
                     Brush.verticalGradient(
                         colorStops = arrayOf(
-                            0f to PolliColors.Black.copy(alpha = 0.92f),
-                            0.55f to PolliColors.Black.copy(alpha = 0.72f),
+                            0f to PolliColors.Background.copy(alpha = 0.92f),
+                            0.55f to PolliColors.Background.copy(alpha = 0.72f),
                             1f to Color.Transparent,
                         ),
                     ),
@@ -303,7 +303,7 @@ fun ChannelStoriesScreen(
                 PolliAvatar(name = chat.name, seed = chat.name, size = 32.dp, chatId = chatId)
                 Text(
                     chat.name,
-                    color = PolliColors.White85,
+                    color = PolliColors.Text,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -323,7 +323,7 @@ fun ChannelStoriesScreen(
                     PolliIcon(
                         if (userPaused) PolliIconName.Play else PolliIconName.Pause,
                         18.dp,
-                        PolliColors.White85,
+                        PolliColors.Text,
                     )
                 }
             }
@@ -370,7 +370,7 @@ private fun StoryProgressSegment(fraction: Float, modifier: Modifier = Modifier)
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(1.dp))
-            .background(PolliColors.White16),
+            .background(PolliColors.Text16),
     ) {
         if (fraction > 0f) {
             Box(
@@ -400,8 +400,8 @@ private fun StoryContentSlide(
                 Brush.verticalGradient(
                     listOf(
                         accent().solid.copy(alpha = 0.2f),
-                        PolliColors.Black.copy(alpha = 0.75f),
-                        PolliColors.Black,
+                        PolliColors.Background.copy(alpha = 0.75f),
+                        PolliColors.Background,
                     ),
                 ),
             ),
@@ -415,7 +415,7 @@ private fun StoryContentSlide(
             if (post == null) {
                 Text(
                     "No posts in this channel yet.",
-                    color = PolliColors.White33,
+                    color = PolliColors.Text33,
                     fontSize = 15.sp,
                 )
             } else {
@@ -432,7 +432,7 @@ private fun StoryContentSlide(
                     post.text?.trim()?.takeIf { it.isNotBlank() }?.let { body ->
                         Text(
                             text = body,
-                            color = PolliColors.White85,
+                            color = PolliColors.Text,
                             style = MaterialTheme.typography.bodyLarge,
                             maxLines = 24,
                             overflow = TextOverflow.Ellipsis,

@@ -5,8 +5,8 @@ import android.content.Context
 import android.content.Intent
 import com.polli.android.HomeActivity
 import com.polli.android.HomeRelayingActivity
-import com.polli.android.platform.PlatformShare
 import com.polli.android.R
+import com.polli.android.platform.PlatformShare
 
 /** Share / forward flows that pick a destination chat before opening the composer. */
 object ShareRelay {
@@ -34,10 +34,9 @@ object ShareRelay {
             PlatformShare.acquireRelayMessageContent(context, intent)
         }
         context.startActivity(intent)
-        if (context is Activity && AppNav.useLabUi()) {
-            context.overridePendingTransition(R.anim.slide_from_right, R.anim.fade_scale_out)
-        }
         finishRelayShell(context)
+        // Open must win if finishRelayShell() also finishes the picker (close would override).
+        PolliNavTransitions.applyOpen(context)
     }
 
     @JvmStatic

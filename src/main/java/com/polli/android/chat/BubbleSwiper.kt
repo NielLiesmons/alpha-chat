@@ -248,9 +248,9 @@ private fun SwipeRevealIcon(
                 this.alpha = alpha
             }
             .clip(CircleShape)
-            .background(PolliColors.Gray33),
+            .background(PolliColors.Foreground33),
         contentAlignment = Alignment.Center,
     ) {
-        PolliIcon(icon, ICON_GLYPH.dp, PolliColors.White33)
+        PolliIcon(icon, ICON_GLYPH.dp, PolliColors.Text33)
     }
 }

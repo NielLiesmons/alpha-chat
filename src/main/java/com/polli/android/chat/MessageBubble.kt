@@ -60,9 +60,9 @@ fun MessageBubble(
     val bg = if (message.isOutgoing) {
         accent().gradientBrush()
     } else {
-        Brush.linearGradient(listOf(PolliColors.Gray66, PolliColors.Gray66))
+        Brush.linearGradient(listOf(PolliColors.Foreground66, PolliColors.Foreground66))
     }
-    val authorColor = ProfileColors.authorNameColor(message.authorColorSeed).copy(alpha = 0.85f)
+    val authorColor = ProfileColors.authorNameColor(message.authorColorSeed)
     val timestamp = formatBubbleTime(message.timestamp)
 
     val hasQuote = message.quote != null

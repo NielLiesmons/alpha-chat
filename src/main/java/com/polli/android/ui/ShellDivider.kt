@@ -12,7 +12,7 @@ import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliDimens
 
 /**
- * Standard divider line — [PolliDimens.ShellDividerWidth] × [PolliColors.ShellDivider] (white8).
+ * Standard divider line — [PolliDimens.ShellDividerWidth] × [PolliColors.Divider] (white8).
  * Pass [screenPad] = 0.dp for full-bleed dividers; default insets to [PolliDimens.HomeBarPadding].
  */
 @Composable
@@ -22,6 +22,6 @@ fun ShellDivider(screenPad: Dp = PolliDimens.HomeBarPadding) {
             .fillMaxWidth()
             .padding(horizontal = screenPad)
             .height(PolliDimens.ShellDividerWidth)
-            .background(PolliColors.ShellDivider),
+            .background(PolliColors.Divider),
     )
 }

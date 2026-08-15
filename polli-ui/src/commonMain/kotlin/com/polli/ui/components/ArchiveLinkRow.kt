@@ -40,10 +40,10 @@ fun ArchiveLinkRow(
             modifier = Modifier
                 .size(PolliDimens.AvatarSize)
                 .clip(CircleShape)
-                .background(PolliColors.Gray66),
+                .background(PolliColors.Foreground66),
             contentAlignment = Alignment.Center,
         ) {
-            Text("⌂", color = PolliColors.White66, fontSize = 20.sp)
+            Text("⌂", color = PolliColors.Text66, fontSize = 20.sp)
         }
         Text(
             text = label,

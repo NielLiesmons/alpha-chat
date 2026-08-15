@@ -264,7 +264,7 @@ private fun GroupCreateScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop())
             .verticalScroll(rememberScrollState()),
     ) {
@@ -274,7 +274,7 @@ private fun GroupCreateScreen(
         ) {
             RoundBackButton(onClick = onBack)
             Spacer(modifier = Modifier.padding(12.dp))
-            Text(title, color = PolliColors.White85, style = MaterialTheme.typography.titleLarge)
+            Text(title, color = PolliColors.Text, style = MaterialTheme.typography.titleLarge)
         }
         Column(
             modifier = Modifier
@@ -290,7 +290,7 @@ private fun GroupCreateScreen(
                 chatId = avatarChatId,
                 dcContext = dc,
             )
-            Text("Tap to change photo", color = PolliColors.White33, modifier = Modifier.padding(top = 8.dp))
+            Text("Tap to change photo", color = PolliColors.Text33, modifier = Modifier.padding(top = 8.dp))
         }
         BasicTextField(
             value = name,
@@ -299,15 +299,15 @@ private fun GroupCreateScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(PolliColors.Gray33)
+                .background(PolliColors.Foreground33)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = PolliColors.White85),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = PolliColors.Text),
             cursorBrush = SolidColor(PolliColors.White),
             decorationBox = { inner ->
                 if (name.isEmpty()) {
                     Text(
                         if (broadcast) "Channel name" else "Group name",
-                        color = PolliColors.White33,
+                        color = PolliColors.Text33,
                     )
                 }
                 inner()
@@ -322,13 +322,13 @@ private fun GroupCreateScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(PolliColors.Gray33)
+                    .background(PolliColors.Foreground33)
                     .padding(horizontal = 14.dp, vertical = 12.dp),
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = PolliColors.White85),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = PolliColors.Text),
                 cursorBrush = SolidColor(PolliColors.White),
                 decorationBox = { inner ->
                     if (description.isEmpty()) {
-                        Text("Description (optional)", color = PolliColors.White33)
+                        Text("Description (optional)", color = PolliColors.Text33)
                     }
                     inner()
                 },

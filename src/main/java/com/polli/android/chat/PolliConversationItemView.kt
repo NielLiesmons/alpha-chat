@@ -12,9 +12,11 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.polli.android.R
 import com.polli.android.platform.PolliAudioPlaybackViewModel
+import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliDimens
 import com.polli.core.chat.MessageGroupLayout
 import com.polli.domain.model.chat.ChatMessage
+import androidx.compose.ui.graphics.toArgb
 
 /**
  * DC [ConversationItem] equivalent — pure View bind path with Polli grouped bubble chrome.
@@ -313,7 +315,7 @@ class PolliConversationItemView(context: Context) : FrameLayout(context) {
             bodyView.visibility = View.VISIBLE
             val emojiOnly = EmojiText.isEmojiOnlyShortText(message.text)
             ViewChatUi.setTextSizeSp(bodyView, if (emojiOnly) 14.5f * EmojiText.EMOJI_MAGNIFY else 14.5f)
-            bodyView.setTextColor(if (message.isOutgoing) 0xFFFFFFFF.toInt() else ViewChatUi.whiteAlpha(0.85f))
+            bodyView.setTextColor(if (message.isOutgoing) 0xFFFFFFFF.toInt() else PolliColors.Text.toArgb())
             if (hasLinks) {
                 ViewChatUi.configureLinkBody(bodyView, message.isOutgoing, context)
                 bodyView.text = ViewChatUi.linkifiedBody(message.text, message.isOutgoing, context)

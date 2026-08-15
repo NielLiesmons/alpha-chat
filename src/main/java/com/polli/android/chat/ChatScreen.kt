@@ -120,7 +120,7 @@ fun ChatScreen(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .onGloballyPositioned { composerChrome.onRootPositioned(it) },
     ) {
         // No HorizontalPager — it only glitched Spaces open (Chat is mid-tab index) while

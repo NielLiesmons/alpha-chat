@@ -85,7 +85,8 @@ fun AppModal(
     val bottomSafe = AppInsets.navigationBarBottom()
     val maxSheetHeight = config.screenHeightDp.dp * maxHeightFraction
     val shape = RoundedCornerShape(PolliDimens.ModalRadius)
-    val modalHazeStyle = remember { polliModalSheetHazeStyle() }
+    val frostTint = PolliColors.Foreground66
+    val modalHazeStyle = remember(PolliColors.isDark, frostTint) { polliHazeStyle(frostTint) }
     var footerHeightPx by remember { mutableIntStateOf(0) }
     var sheetHeightPx by remember { mutableIntStateOf(0) }
 
@@ -160,8 +161,8 @@ fun AppModal(
                             onClick = {},
                         ),
                     shape = shape,
-                    tint = PolliColors.Gray66,
-                    borderColor = PolliColors.White8,
+                    tint = PolliColors.Foreground66,
+                    borderColor = PolliColors.Border,
                     hazeState = hazeState,
                     hazeStyle = modalHazeStyle,
                 ) {
@@ -243,7 +244,7 @@ fun ModalTitleBlock(
         if (!description.isNullOrBlank()) {
             Text(
                 text = description,
-                color = PolliColors.White66,
+                color = PolliColors.Text66,
                 fontSize = 14.5.sp,
                 lineHeight = 19.5.sp,
                 textAlign = TextAlign.Center,
@@ -293,7 +294,7 @@ private fun Modifier.modalScrollFadeMask(
 fun ModalSectionLabel(label: String) {
     Text(
         text = label.uppercase(),
-        color = PolliColors.White33,
+        color = PolliColors.Text33,
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
         letterSpacing = 2.2.sp,

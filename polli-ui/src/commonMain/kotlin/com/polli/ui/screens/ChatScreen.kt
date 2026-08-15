@@ -67,7 +67,7 @@ fun ChatScreen(
     }
 
     Column(
-        modifier = modifier.fillMaxSize().background(PolliColors.Black),
+        modifier = modifier.fillMaxSize().background(PolliColors.Background),
     ) {
         DetailScreenHeader(
             title = title,
@@ -127,7 +127,7 @@ fun ChatScreen(
                 value = draft,
                 onValueChange = controller::updateDraft,
                 modifier = Modifier.weight(1f),
-                placeholder = { Text("Message", color = PolliColors.White33) },
+                placeholder = { Text("Message", color = PolliColors.Text33) },
                 maxLines = 6,
             )
             PolliPrimaryButton(
@@ -146,7 +146,7 @@ private fun SharedMessageBubble(
 ) {
     val bubbleColor =
         if (message.isOutgoing) {
-            PolliColors.White16
+            PolliColors.Text16
         } else {
             ProfileColors.stringToColor(message.authorKey).copy(alpha = 0.35f)
         }
@@ -170,11 +170,11 @@ private fun SharedMessageBubble(
             if (message.hasAttachment && message.text.isBlank()) {
                 Text(
                     text = message.fileName ?: "[attachment]",
-                    color = PolliColors.White85,
+                    color = PolliColors.Text,
                 )
             }
             if (message.text.isNotBlank()) {
-                Text(text = message.text, color = PolliColors.White85)
+                Text(text = message.text, color = PolliColors.Text)
             }
         }
     }

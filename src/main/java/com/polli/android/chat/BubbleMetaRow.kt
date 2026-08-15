@@ -56,14 +56,14 @@ fun IncomingBubbleHeader(
             if (isEdited) {
                 Text(
                     "Edited",
-                    color = PolliColors.White33,
+                    color = PolliColors.Text33,
                     fontSize = 11.sp,
                     lineHeight = 11.sp,
                 )
             }
             Text(
                 timestamp,
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 fontSize = 11.sp,
                 lineHeight = 11.sp,
             )
@@ -97,27 +97,27 @@ fun OutgoingBubbleMetaRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (isEdited) {
-                Text("Edited", color = PolliColors.White33, fontSize = 11.sp, lineHeight = 11.sp)
+                Text("Edited", color = PolliColors.Text33, fontSize = 11.sp, lineHeight = 11.sp)
             }
-            Text(timestamp, color = PolliColors.White66, fontSize = 11.sp, lineHeight = 11.sp)
+            Text(timestamp, color = PolliColors.Text66, fontSize = 11.sp, lineHeight = 11.sp)
             when (state) {
                 OutgoingState.Sending -> Text(
                     "…",
-                    color = PolliColors.White66.copy(alpha = 0.8f),
+                    color = PolliColors.Text66.copy(alpha = 0.8f),
                     fontSize = 11.sp,
                     lineHeight = 11.sp,
                 )
                 OutgoingState.Sent -> PolliIcon(
                     PolliIconName.Check,
                     13.dp,
-                    PolliColors.White66,
+                    PolliColors.Text66,
                 )
                 OutgoingState.Read -> Row {
-                    PolliIcon(PolliIconName.Check, 13.dp, PolliColors.White66)
+                    PolliIcon(PolliIconName.Check, 13.dp, PolliColors.Text66)
                     PolliIcon(
                         PolliIconName.Check,
                         13.dp,
-                        PolliColors.White66,
+                        PolliColors.Text66,
                         modifier = Modifier.offset(x = (-3).dp),
                     )
                 }

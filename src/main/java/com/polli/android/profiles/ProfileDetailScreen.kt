@@ -55,7 +55,7 @@ fun ProfileDetailScreen(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(PolliColors.Black)
+                .background(PolliColors.Background)
                 .verticalScroll(rememberScrollState())
                 .padding(top = AppInsets.statusBarTop() + 8.dp)
                 .padding(bottom = AppInsets.navigationBarBottom() + 24.dp),
@@ -66,7 +66,7 @@ fun ProfileDetailScreen(
         ) {
             RoundBackButton(onClick = onBack)
             Spacer(modifier = Modifier.width(12.dp))
-            Text(state.screenTitle, color = PolliColors.White85, style = MaterialTheme.typography.titleLarge)
+            Text(state.screenTitle, color = PolliColors.Text, style = MaterialTheme.typography.titleLarge)
         }
 
         Column(
@@ -85,7 +85,7 @@ fun ProfileDetailScreen(
             Spacer(modifier = Modifier.padding(8.dp))
             Text(
                 state.displayName,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleMedium,
             )
         }
@@ -125,7 +125,7 @@ fun ProfileDetailScreen(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .background(PolliColors.Gray)
+                        .background(PolliColors.Foreground)
                         .clickable(onClick = onRemoveSelectedMembers)
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -156,7 +156,7 @@ fun ProfileDetailScreen(
         if (state.sharedChats.isNotEmpty()) {
             Text(
                 "Shared chats",
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),
             )
@@ -179,7 +179,7 @@ private fun ProfileActionRow(
 ) {
     Text(
         text = label,
-        color = PolliColors.White85,
+        color = PolliColors.Text,
         fontWeight = FontWeight.SemiBold,
         style = MaterialTheme.typography.bodyLarge,
         modifier =
@@ -194,7 +194,7 @@ private fun ProfileActionRow(
 private fun ProfileMetaRow(text: String) {
     Text(
         text = text,
-        color = PolliColors.White33,
+        color = PolliColors.Text33,
         style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
     )
@@ -207,14 +207,14 @@ private fun ProfileInfoText(
 ) {
     Text(
         text = text,
-        color = PolliColors.White66,
+        color = PolliColors.Text66,
         style = MaterialTheme.typography.bodyMedium,
         modifier =
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(PolliColors.Gray33)
+                .background(PolliColors.Foreground33)
                 .padding(14.dp)
                 .combinedClickable(onLongClick = onLongClick, onClick = {}),
     )
@@ -236,7 +236,7 @@ internal fun ProfileMemberRowView(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .background(if (selected) PolliColors.Gray else PolliColors.Black)
+                .background(if (selected) PolliColors.Foreground else PolliColors.Background)
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick)
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -252,9 +252,9 @@ internal fun ProfileMemberRowView(
             Spacer(modifier = Modifier.width(12.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(member.name, color = PolliColors.White85, style = MaterialTheme.typography.bodyMedium)
+            Text(member.name, color = PolliColors.Text, style = MaterialTheme.typography.bodyMedium)
             if (!member.addr.isNullOrBlank()) {
-                Text(member.addr, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall)
+                Text(member.addr, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -273,9 +273,9 @@ private fun ProfileSharedChatRow(
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        Text(title, color = PolliColors.White85, style = MaterialTheme.typography.bodyMedium)
+        Text(title, color = PolliColors.Text, style = MaterialTheme.typography.bodyMedium)
         if (subtitle.isNotBlank()) {
-            Text(subtitle, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall)
+            Text(subtitle, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

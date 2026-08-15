@@ -40,12 +40,12 @@ fun ChatDayMarkerPill(
     ) {
         Text(
             text = label,
-            color = PolliColors.White66,
+            color = PolliColors.Text66,
             textAlign = TextAlign.Center,
             modifier =
                 Modifier
                     .clip(RoundedCornerShape(PolliDimens.ChatFeedPillRadius))
-                    .background(PolliColors.White8)
+                    .background(PolliColors.Text8)
                     .padding(
                         horizontal = PolliDimens.ChatFeedDayPillHPadding,
                         vertical = PolliDimens.ChatFeedDayPillVPadding,

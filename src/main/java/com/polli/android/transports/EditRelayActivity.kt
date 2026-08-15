@@ -60,6 +60,7 @@ import com.b44t.messenger.DcEvent
 import com.b44t.messenger.DcProvider
 import com.polli.android.BaseComposeActivity
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.onboarding.OnboardingErrors
 import com.polli.android.platform.EngineBridge
 import com.polli.android.debug.LogViewActivity
@@ -287,7 +288,7 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
     @Composable
     private fun EditRelayForm() {
         val scroll = rememberScrollState()
-        Box(modifier = Modifier.fillMaxSize().background(PolliColors.Black)) {
+        Box(modifier = Modifier.fillMaxSize().background(PolliColors.Background)) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -305,12 +306,12 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
                         stringResource(
                             if (isEditing) R.string.edit_transport else R.string.manual_account_setup_option,
                         ),
-                        color = PolliColors.White85,
+                        color = PolliColors.Text,
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f),
                     )
                     IconButton(onClick = { onLogin() }) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = PolliColors.White85)
+                        Icon(Icons.Filled.Check, contentDescription = null, tint = PolliColors.Text)
                     }
                 }
 
@@ -374,7 +375,7 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
                         ) {
                             Text(
                                 stringResource(R.string.enforce_e2ee),
-                                color = PolliColors.White85,
+                                color = PolliColors.Text,
                                 modifier = Modifier.weight(1f),
                             )
                             PolliSwitch(
@@ -385,10 +386,15 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
 
                         Text(
                             stringResource(R.string.pref_view_log),
-                            color = PolliColors.White66,
+                            color = PolliColors.Text66,
                             modifier = Modifier
                                 .padding(vertical = 12.dp)
-                                .clickable { startActivity(Intent(this@EditRelayActivity, LogViewActivity::class.java)) },
+                                .clickable {
+                                    PolliNavTransitions.start(
+                                        this@EditRelayActivity,
+                                        Intent(this@EditRelayActivity, LogViewActivity::class.java),
+                                    )
+                                },
                         )
                     }
                 }
@@ -436,13 +442,13 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
         ) {
             Text(
                 stringResource(R.string.login_advanced_hint),
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 modifier = Modifier.weight(1f),
             )
             Icon(
                 Icons.Filled.ArrowDropDown,
                 contentDescription = null,
-                tint = PolliColors.White66,
+                tint = PolliColors.Text66,
             )
         }
     }
@@ -497,7 +503,7 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
     private fun LabeledDropdown(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
         var open by remember { mutableStateOf(false) }
         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-            Text(label, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall)
+            Text(label, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall)
             Box {
                 Row(
                     modifier = Modifier
@@ -509,10 +515,10 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
                 ) {
                     Text(
                         options.getOrElse(selected) { options.first() },
-                        color = PolliColors.White85,
+                        color = PolliColors.Text,
                         modifier = Modifier.weight(1f),
                     )
-                    Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = PolliColors.White66)
+                    Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = PolliColors.Text66)
                 }
                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                     options.forEachIndexed { index, opt ->
@@ -552,16 +558,16 @@ class EditRelayActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
 
 @Composable
 private fun relayFieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = PolliColors.White85,
-    unfocusedTextColor = PolliColors.White85,
-    disabledTextColor = PolliColors.White33,
-    focusedBorderColor = PolliColors.White33,
-    unfocusedBorderColor = PolliColors.White16,
-    disabledBorderColor = PolliColors.White8,
-    focusedLabelColor = PolliColors.White66,
-    unfocusedLabelColor = PolliColors.White33,
-    disabledLabelColor = PolliColors.White33,
-    cursorColor = PolliColors.White85,
+    focusedTextColor = PolliColors.Text,
+    unfocusedTextColor = PolliColors.Text,
+    disabledTextColor = PolliColors.Text33,
+    focusedBorderColor = PolliColors.Text33,
+    unfocusedBorderColor = PolliColors.Text16,
+    disabledBorderColor = PolliColors.Text8,
+    focusedLabelColor = PolliColors.Text66,
+    unfocusedLabelColor = PolliColors.Text33,
+    disabledLabelColor = PolliColors.Text33,
+    cursorColor = PolliColors.Text,
     focusedContainerColor = Color.Transparent,
     unfocusedContainerColor = Color.Transparent,
     disabledContainerColor = Color.Transparent,

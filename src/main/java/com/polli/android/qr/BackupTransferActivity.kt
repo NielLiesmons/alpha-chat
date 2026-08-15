@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -49,6 +48,7 @@ import com.caverock.androidsvg.SVG
 import com.caverock.androidsvg.SVGImageView
 import com.polli.android.BaseComposeActivity
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.platform.EngineBridge
 import com.polli.android.debug.LogViewActivity
 import com.polli.android.platform.PlatformClipboard
@@ -58,6 +58,7 @@ import com.polli.android.settings.AppPrefs
 import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliTheme
 import com.polli.android.ui.AppInsets
+import com.polli.android.ui.RoundBackButton
 import com.polli.android.R
 import com.polli.android.connect.DcEventCenter
 import com.polli.android.service.GenericForegroundService
@@ -139,7 +140,9 @@ class BackupTransferActivity : BaseComposeActivity(), DcEventCenter.DcEventDeleg
                     onBack = { finishOrAskToFinish() },
                     onCopy = { copyQr() },
                     onTroubleshooting = { PlatformLegacyUtil.openHelp(this, "#multiclient") },
-                    onViewLog = { startActivity(Intent(this, LogViewActivity::class.java)) },
+                    onViewLog = {
+                        PolliNavTransitions.start(this, Intent(this, LogViewActivity::class.java))
+                    },
                 )
             }
         }
@@ -374,7 +377,7 @@ private fun BackupTransferScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop() + 8.dp)
             .padding(bottom = AppInsets.navigationBarBottom() + 16.dp),
     ) {
@@ -382,14 +385,12 @@ private fun BackupTransferScreen(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.Filled.Close, contentDescription = null, tint = PolliColors.White85)
-            }
+            RoundBackButton(onClick = onBack)
             Text(
                 title,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f).padding(start = 8.dp),
+                modifier = Modifier.weight(1f).padding(start = 12.dp),
                 maxLines = 1,
             )
             BackupMenu(canCopy = canCopy, onCopy = onCopy, onTroubleshooting = onTroubleshooting, onViewLog = onViewLog)
@@ -398,7 +399,7 @@ private fun BackupTransferScreen(
         if (statusText.isNotEmpty()) {
             Text(
                 statusText,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 24.dp, start = 24.dp, end = 24.dp),
@@ -435,7 +436,7 @@ private fun BackupTransferScreen(
             } else if (showSameNetworkHint && sameNetworkHint.isNotEmpty()) {
                 Text(
                     sameNetworkHint,
-                    color = PolliColors.White66,
+                    color = PolliColors.Text66,
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.align(Alignment.BottomCenter),
@@ -448,8 +449,8 @@ private fun BackupTransferScreen(
 @Composable
 private fun HintLine(marker: String, text: String) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.Start) {
-        Text(marker, color = PolliColors.White66, modifier = Modifier.width(28.dp))
-        Text(text, color = PolliColors.White66, style = MaterialTheme.typography.bodyMedium)
+        Text(marker, color = PolliColors.Text66, modifier = Modifier.width(28.dp))
+        Text(text, color = PolliColors.Text66, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -458,7 +459,7 @@ private fun BackupMenu(canCopy: Boolean, onCopy: () -> Unit, onTroubleshooting: 
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.White85)
+            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.Text)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(

@@ -53,7 +53,7 @@ fun StackedTabAvatars(
                         .offset(x = step * index)
                         .size(avatarSize)
                         .clip(CircleShape)
-                        .background(PolliColors.Black),
+                        .background(PolliColors.Background),
                 contentAlignment = Alignment.Center,
             ) {
                 chatAvatar(item, avatarSize - 2.dp)

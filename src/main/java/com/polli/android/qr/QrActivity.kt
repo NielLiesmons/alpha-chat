@@ -198,7 +198,7 @@ private fun ScannerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop() + 8.dp),
     ) {
         Row(
@@ -209,7 +209,7 @@ private fun ScannerScreen(
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 title,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
@@ -227,7 +227,7 @@ private fun ScannerMenu(onLoadImage: () -> Unit, onPaste: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.White85)
+            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = PolliColors.Text)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(

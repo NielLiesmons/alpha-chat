@@ -1,11 +1,10 @@
 package com.polli.android.home
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.polli.android.BaseComposeActivity
 import com.polli.android.navigation.AppNav
 import com.polli.android.navigation.ShareRelay
 import com.polli.android.settings.AppPrefs
@@ -16,10 +15,9 @@ import com.polli.android.ui.PolliAvatar
 import com.polli.android.ui.RoundBackButton
 import com.polli.ui.screens.ArchiveScreen
 
-class ArchiveActivity : ComponentActivity() {
+class ArchiveActivity : BaseComposeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         val prefs = AppPrefs(this)
         setContent {
             PolliTheme(prefs = prefs) {

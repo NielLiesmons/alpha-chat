@@ -61,7 +61,7 @@ fun NotesTab(
                 ) {
                     Text(
                         "No notes yet.\nSaved messages and new notes appear here.",
-                        color = PolliColors.White33,
+                        color = PolliColors.Text33,
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
@@ -85,10 +85,10 @@ private fun NewNoteCta(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        PolliIcon(PolliIconName.Plus, 16.dp, PolliColors.White33)
+        PolliIcon(PolliIconName.Plus, 16.dp, PolliColors.Text33)
         Text(
             text = "New note",
-            color = PolliColors.White33,
+            color = PolliColors.Text33,
             style = MaterialTheme.typography.bodyMedium,
         )
     }
@@ -105,9 +105,9 @@ private fun NoteListRow(note: Note, onClick: () -> Unit) {
     val previewColor = if (
         note.preview.isNotBlank() || note.hasAttachment
     ) {
-        PolliColors.White33
+        PolliColors.Text33
     } else {
-        PolliColors.White16
+        PolliColors.Text16
     }
 
     Column(
@@ -125,7 +125,7 @@ private fun NoteListRow(note: Note, onClick: () -> Unit) {
         ) {
             Text(
                 text = note.title,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
@@ -135,7 +135,7 @@ private fun NoteListRow(note: Note, onClick: () -> Unit) {
             if (dateLabel.isNotBlank()) {
                 Text(
                     text = dateLabel,
-                    color = PolliColors.White16,
+                    color = PolliColors.Text16,
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.padding(start = 12.dp),
                 )

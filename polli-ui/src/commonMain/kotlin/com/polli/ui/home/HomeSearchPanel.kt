@@ -184,7 +184,7 @@ internal fun HomeSearchPanelBody(
 private fun HomeSearchSectionLabel(label: String) {
     Text(
         text = label.uppercase(),
-        color = PolliColors.White33,
+        color = PolliColors.Text33,
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
         letterSpacing = 2.2.sp,
@@ -199,7 +199,7 @@ private fun HomeSearchSectionDivider() {
             .fillMaxWidth()
             .padding(vertical = 6.dp)
             .height(PolliDimens.ShellDividerWidth)
-            .background(PolliColors.ShellDivider),
+            .background(PolliColors.Divider),
     )
 }
 
@@ -216,10 +216,10 @@ private fun HomeSearchListRow(
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PolliIcon(PolliIconName.Search, PolliDimens.HomeSearchGlyphSize, PolliColors.White16)
+        PolliIcon(PolliIconName.Search, PolliDimens.HomeSearchGlyphSize, PolliColors.Text16)
         Text(
             text = label,
-            color = PolliColors.White66,
+            color = PolliColors.Text66,
             style = MaterialTheme.typography.labelMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -257,14 +257,14 @@ private fun HomeFavoriteFileCell(file: FavoriteFileDummy) {
         ) {
             Text(
                 text = file.baseName,
-                color = PolliColors.White66,
+                color = PolliColors.Text66,
                 style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = ".${file.extension}",
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
             )
@@ -278,7 +278,7 @@ private fun HomeCreateTypeCard(option: CreateTypeOption, onClick: () -> Unit) {
         modifier = Modifier
             .width(PolliDimens.HomeSearchCreateCardWidth)
             .clip(RoundedCornerShape(14.dp))
-            .background(PolliColors.White8)
+            .background(PolliColors.Text8)
             .polliClickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -290,7 +290,7 @@ private fun HomeCreateTypeCard(option: CreateTypeOption, onClick: () -> Unit) {
         )
         Text(
             text = option.label,
-            color = PolliColors.White66,
+            color = PolliColors.Text66,
             style = MaterialTheme.typography.labelMedium,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,

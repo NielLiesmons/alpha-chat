@@ -25,6 +25,9 @@ import com.polli.android.BaseComposeActivity
 import com.polli.android.icons.PolliIcon
 import com.polli.android.icons.PolliIconName
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
+import com.polli.android.newchat.ContactPickerActivity
+import com.polli.android.newchat.GroupCreateActivity
 import com.polli.android.settings.AppPrefs
 import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliTheme
@@ -40,20 +43,22 @@ class NewConversationActivity : BaseComposeActivity() {
                 NewConversationScreen(
                     onBack = { finish() },
                     onNewOneToOne = {
-                        startActivity(ContactPickerActivity.intent(this))
-                        finish()
+                        PolliNavTransitions.startReplacing(this, ContactPickerActivity.intent(this))
                     },
                     onNewGroup = {
-                        startActivity(GroupCreateActivity.intent(this, broadcast = false))
-                        finish()
+                        PolliNavTransitions.startReplacing(
+                            this,
+                            GroupCreateActivity.intent(this, broadcast = false),
+                        )
                     },
                     onNewBroadcast = {
-                        startActivity(GroupCreateActivity.intent(this, broadcast = true))
-                        finish()
+                        PolliNavTransitions.startReplacing(
+                            this,
+                            GroupCreateActivity.intent(this, broadcast = true),
+                        )
                     },
                     onScanQr = {
-                        startActivity(AppNav.qrIntent(this))
-                        finish()
+                        PolliNavTransitions.startReplacing(this, AppNav.qrIntent(this))
                     },
                 )
             }
@@ -77,14 +82,14 @@ fun NewConversationScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop())
             .padding(horizontal = 16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             RoundBackButton(onClick = onBack)
             Spacer(modifier = Modifier.padding(12.dp))
-            Text("New", color = PolliColors.White85, style = MaterialTheme.typography.titleLarge)
+            Text("New", color = PolliColors.Text, style = MaterialTheme.typography.titleLarge)
         }
         Spacer(modifier = Modifier.height(24.dp))
         NewAction("New 1:1 chat", PolliIconName.EmojiFill, onNewOneToOne)
@@ -101,13 +106,13 @@ private fun NewAction(label: String, icon: PolliIconName, onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(vertical = 6.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(PolliColors.Gray33)
+            .background(PolliColors.Foreground33)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PolliIcon(icon, 18.dp, PolliColors.White66)
+        PolliIcon(icon, 18.dp, PolliColors.Text66)
         Spacer(modifier = Modifier.padding(12.dp))
-        Text(label, color = PolliColors.White85, style = MaterialTheme.typography.bodyLarge)
+        Text(label, color = PolliColors.Text, style = MaterialTheme.typography.bodyLarge)
     }
 }

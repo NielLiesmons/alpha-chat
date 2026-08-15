@@ -201,11 +201,6 @@ class ChatActivity : BaseComposeActivity() {
         }
     }
 
-    override fun finish() {
-        super.finish()
-        overridePendingTransition(R.anim.fade_scale_in, R.anim.slide_to_right)
-    }
-
     override fun onDestroy() {
         mediaControllerFuture?.let { MediaController.releaseFuture(it) }
         mediaControllerFuture = null
@@ -292,9 +287,9 @@ class ChatActivity : BaseComposeActivity() {
         viewModel.notifyOutboundSent(sentMsgId)
     }
 
-    override fun onResume() {
-        super.onResume()
-        themeRevision++
+    override fun onPause() {
+        viewModel.flushDraft()
+        super.onPause()
     }
 
     companion object {

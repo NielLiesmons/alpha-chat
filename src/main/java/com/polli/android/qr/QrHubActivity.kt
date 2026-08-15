@@ -104,7 +104,7 @@ fun QrHubScreen(onBack: () -> Unit, onScan: () -> Unit, onPaste: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black),
+            .background(PolliColors.Background),
     ) {
         Row(
             modifier = Modifier
@@ -116,7 +116,7 @@ fun QrHubScreen(onBack: () -> Unit, onScan: () -> Unit, onPaste: () -> Unit) {
             RoundBackButton(onClick = onBack)
             Text(
                 "QR code",
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(start = 12.dp),
             )
@@ -124,8 +124,8 @@ fun QrHubScreen(onBack: () -> Unit, onScan: () -> Unit, onPaste: () -> Unit) {
 
         ScrollableTabRow(
             selectedTabIndex = tab,
-            containerColor = PolliColors.Black,
-            contentColor = PolliColors.White85,
+            containerColor = PolliColors.Background,
+            contentColor = PolliColors.Text,
             edgePadding = 16.dp,
         ) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Show") })
@@ -152,7 +152,7 @@ fun QrHubScreen(onBack: () -> Unit, onScan: () -> Unit, onPaste: () -> Unit) {
                             },
                         )
                     } else {
-                        Text("Unable to load QR", color = PolliColors.White33)
+                        Text("Unable to load QR", color = PolliColors.Text33)
                     }
                 }
             }
@@ -166,7 +166,7 @@ fun QrHubScreen(onBack: () -> Unit, onScan: () -> Unit, onPaste: () -> Unit) {
                         Text("Open scanner", color = PolliColors.White)
                     }
                     TextButton(onClick = onPaste) {
-                        Text("Paste from clipboard", color = PolliColors.White66)
+                        Text("Paste from clipboard", color = PolliColors.Text66)
                     }
                 }
             }

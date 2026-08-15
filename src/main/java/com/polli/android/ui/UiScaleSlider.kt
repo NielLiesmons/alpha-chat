@@ -104,7 +104,7 @@ fun UiScaleSlider(
                             modifier = Modifier
                                 .width(2.dp)
                                 .height(tickHeight)
-                                .background(PolliColors.White33, RoundedCornerShape(1.dp)),
+                                .background(PolliColors.Text33, RoundedCornerShape(1.dp)),
                         )
                     }
                 }
@@ -117,7 +117,7 @@ fun UiScaleSlider(
                     .height(SlitHeight)
                     .align(Alignment.CenterStart)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(PolliColors.White16),
+                    .background(PolliColors.Text16),
             )
 
             // Full-track hit target: drag + tap-to-nearest of 7 steps.
@@ -147,15 +147,15 @@ fun UiScaleSlider(
                     .zIndex(2f)
                     .size(ThumbWidth, ThumbHeight)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(PolliColors.Gray)
-                    .border(1.dp, PolliColors.White16, RoundedCornerShape(10.dp)),
+                    .background(PolliColors.Foreground)
+                    .border(1.dp, PolliColors.Text16, RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
                     modifier = Modifier
                         .width(2.dp)
                         .height(ThumbHeight * 0.5f)
-                        .background(PolliColors.White66, RoundedCornerShape(1.dp)),
+                        .background(PolliColors.Text66, RoundedCornerShape(1.dp)),
                 )
             }
         }
@@ -178,7 +178,7 @@ private fun AnchorLabel(
     Text(
         text = text,
         modifier = modifier,
-        color = if (active) PolliColors.White85 else PolliColors.White33,
+        color = if (active) PolliColors.Text else PolliColors.Text33,
         style = MaterialTheme.typography.labelMedium,
         textAlign = align,
     )

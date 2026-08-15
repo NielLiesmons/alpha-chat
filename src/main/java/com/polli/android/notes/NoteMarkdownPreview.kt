@@ -25,8 +25,8 @@ import com.polli.android.theme.PolliColors
 fun NoteMarkdownPreview(
     markdown: String,
     modifier: Modifier = Modifier,
-    textColor: Color = PolliColors.White85,
-    mutedColor: Color = PolliColors.White33,
+    textColor: Color = PolliColors.Text,
+    mutedColor: Color = PolliColors.Text33,
 ) {
     val blocks = remember(markdown) { parseMarkdownBlocks(markdown) }
     Column(modifier = modifier.fillMaxWidth()) {

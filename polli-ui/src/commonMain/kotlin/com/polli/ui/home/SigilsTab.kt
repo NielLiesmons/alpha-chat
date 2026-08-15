@@ -66,7 +66,7 @@ fun SigilsTab() {
             modifier = Modifier
                 .size(SigilDisplaySize)
                 .clip(CircleShape)
-                .background(PolliColors.Gray33)
+                .background(PolliColors.Foreground33)
                 .padding(28.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -95,7 +95,7 @@ fun SigilsTab() {
 
         Text(
             text = hex,
-            color = PolliColors.White33,
+            color = PolliColors.Text33,
             fontSize = 11.sp,
             fontFamily = FontFamily.Monospace,
             letterSpacing = 1.sp,
@@ -151,7 +151,7 @@ private fun SigilNavButton(
             .size(PolliDimens.DetailBackButtonSize)
             .alpha(alpha)
             .clip(CircleShape)
-            .background(PolliColors.Gray66)
+            .background(PolliColors.Foreground66)
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -163,7 +163,7 @@ private fun SigilNavButton(
         PolliIcon(
             icon = icon,
             size = 14.dp,
-            color = PolliColors.White33,
+            color = PolliColors.Text33,
             contentDescription = contentDescription,
             modifier = if (flipHorizontal) {
                 Modifier.graphicsLayer { scaleX = -1f }

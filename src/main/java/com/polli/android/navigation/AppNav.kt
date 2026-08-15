@@ -1,6 +1,5 @@
 package com.polli.android.navigation
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -17,8 +16,8 @@ import com.polli.android.onboarding.WelcomeActivity
 import com.polli.android.qr.QrHubActivity
 import com.polli.android.profiles.ProfilesActivity
 import com.polli.android.notes.NoteEditorActivity
+import com.polli.android.notes.NotesListActivity
 import com.polli.android.BuildConfig
-import com.polli.android.R
 import com.polli.domain.navigation.ChatIntentExtras
 import com.polli.android.settings.NotificationSettingsActivity
 import com.polli.android.profiles.ProfileDetailActivity
@@ -46,7 +45,7 @@ object AppNav {
 
     @JvmStatic
     fun openNotificationSettings(context: Context) {
-        context.startActivity(NotificationSettingsActivity.intent(context))
+        PolliNavTransitions.start(context, NotificationSettingsActivity.intent(context))
     }
 
     @JvmStatic
@@ -94,12 +93,12 @@ object AppNav {
     @JvmStatic
     fun openHome(context: Context) {
         context.startActivity(homeIntent(context))
+        // Home is a root — no slide.
     }
 
     @JvmStatic
     fun openChat(context: Context, chatId: Int) {
-        context.startActivity(chatIntent(context, chatId))
-        context.applyChatOpenTransitionIfLab()
+        PolliNavTransitions.start(context, chatIntent(context, chatId))
     }
 
     @JvmStatic
@@ -112,21 +111,15 @@ object AppNav {
         startingPosition: Int = -1,
         fromArchived: Boolean = false,
     ) {
-        context.startActivity(
+        PolliNavTransitions.start(
+            context,
             chatIntent(context, chatId, accountId, draftText, startingPosition, fromArchived),
         )
-        context.applyChatOpenTransitionIfLab()
-    }
-
-    private fun Context.applyChatOpenTransitionIfLab() {
-        if (useLabUi() && this is Activity) {
-            overridePendingTransition(R.anim.slide_from_right, R.anim.fade_scale_out)
-        }
     }
 
     @JvmStatic
     fun openNewConversation(context: Context) {
-        context.startActivity(NewConversationActivity.intent(context))
+        PolliNavTransitions.start(context, NewConversationActivity.intent(context))
     }
 
     @JvmStatic
@@ -135,19 +128,26 @@ object AppNav {
 
     @JvmStatic
     fun openArchive(context: Context) {
-        context.startActivity(archiveIntent(context))
+        PolliNavTransitions.start(context, archiveIntent(context))
+    }
+
+    @JvmStatic
+    fun notesListIntent(context: Context): Intent =
+        NotesListActivity.intent(context)
+
+    @JvmStatic
+    fun openNotesList(context: Context) {
+        PolliNavTransitions.start(context, notesListIntent(context))
     }
 
     @JvmStatic
     fun openNewNote(context: Context) {
-        context.startActivity(NoteEditorActivity.intent(context))
-        context.applyChatOpenTransitionIfLab()
+        PolliNavTransitions.start(context, NoteEditorActivity.intent(context))
     }
 
     @JvmStatic
     fun openNoteEditor(context: Context, msgId: Int) {
-        context.startActivity(NoteEditorActivity.intent(context, msgId))
-        context.applyChatOpenTransitionIfLab()
+        PolliNavTransitions.start(context, NoteEditorActivity.intent(context, msgId))
     }
 
     @JvmStatic
@@ -163,7 +163,7 @@ object AppNav {
 
     @JvmStatic
     fun openAccountSetup(context: Context) {
-        context.startActivity(accountSetupIntent(context))
+        PolliNavTransitions.start(context, accountSetupIntent(context))
     }
 
     @JvmStatic
@@ -171,7 +171,7 @@ object AppNav {
 
     @JvmStatic
     fun openQr(context: Context) {
-        context.startActivity(qrIntent(context))
+        PolliNavTransitions.start(context, qrIntent(context))
     }
 
     @JvmStatic
@@ -180,7 +180,7 @@ object AppNav {
 
     @JvmStatic
     fun openMediaPreview(context: Context, messageId: Int) {
-        context.startActivity(mediaPreviewIntent(context, messageId))
+        PolliNavTransitions.start(context, mediaPreviewIntent(context, messageId))
     }
 
     @JvmStatic
@@ -189,7 +189,7 @@ object AppNav {
 
     @JvmStatic
     fun openAllMedia(context: Context, chatId: Int) {
-        context.startActivity(allMediaIntent(context, chatId))
+        PolliNavTransitions.start(context, allMediaIntent(context, chatId))
     }
 
     @JvmStatic
@@ -197,7 +197,7 @@ object AppNav {
 
     @JvmStatic
     fun openSettings(context: Context) {
-        context.startActivity(settingsIntent(context))
+        PolliNavTransitions.start(context, settingsIntent(context))
     }
 
     @JvmStatic

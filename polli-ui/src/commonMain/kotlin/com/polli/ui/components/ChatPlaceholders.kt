@@ -17,6 +17,6 @@ fun ChatComingSoonTab(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        Text("$label — coming soon", color = PolliColors.White33)
+        Text("$label — coming soon", color = PolliColors.Text33)
     }
 }

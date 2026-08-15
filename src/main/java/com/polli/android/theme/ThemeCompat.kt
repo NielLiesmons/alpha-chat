@@ -44,6 +44,12 @@ object PolliDimens {
     val TabSectionGap: Dp get() = com.polli.ui.theme.PolliDimens.TabSectionGap
     val TabContentTopGap: Dp get() = com.polli.ui.theme.PolliDimens.TabContentTopGap
     val TabContentBottomPad: Dp get() = com.polli.ui.theme.PolliDimens.TabContentBottomPad
+    val HomeBottomNavHeight: Dp get() = com.polli.ui.theme.PolliDimens.HomeBottomNavHeight
+    val HomeBottomNavHPadding: Dp get() = com.polli.ui.theme.PolliDimens.HomeBottomNavHPadding
+    val HomeBottomNavBottomMin: Dp get() = com.polli.ui.theme.PolliDimens.HomeBottomNavBottomMin
+    val HomeBottomNavClearanceExtra: Dp get() = com.polli.ui.theme.PolliDimens.HomeBottomNavClearanceExtra
+    val HomeBottomNavInnerPad: Dp get() = com.polli.ui.theme.PolliDimens.HomeBottomNavInnerPad
+    val HomeBottomNavSegmentRadius: Dp get() = com.polli.ui.theme.PolliDimens.HomeBottomNavSegmentRadius
     val StoryRingOuter: Dp get() = com.polli.ui.theme.PolliDimens.StoryRingOuter
     val StoryRingInner: Dp get() = com.polli.ui.theme.PolliDimens.StoryRingInner
     val StoryRingStroke: Dp get() = com.polli.ui.theme.PolliDimens.StoryRingStroke
@@ -111,6 +117,8 @@ object PolliDimens {
     val ModalTitleTopPad: Dp get() = com.polli.ui.theme.PolliDimens.ModalTitleTopPad
     val ModalTitleDescGap: Dp get() = com.polli.ui.theme.PolliDimens.ModalTitleDescGap
     val DetailBackButtonSize: Dp get() = com.polli.ui.theme.PolliDimens.DetailBackButtonSize
+    val DetailBackIconSize: Dp get() = com.polli.ui.theme.PolliDimens.DetailBackIconSize
+    val DetailBackIconEndPadding: Dp get() = com.polli.ui.theme.PolliDimens.DetailBackIconEndPadding
     val ProfileCardWidth: Dp get() = com.polli.ui.theme.PolliDimens.ProfileCardWidth
     val GroupHeaderClearance: Dp get() = com.polli.ui.theme.PolliDimens.GroupHeaderClearance
 }

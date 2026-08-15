@@ -49,7 +49,7 @@ fun PolliGhostButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    color: Color = PolliColors.White33,
+    color: Color = PolliColors.Text33,
 ) {
     Box(
         modifier =

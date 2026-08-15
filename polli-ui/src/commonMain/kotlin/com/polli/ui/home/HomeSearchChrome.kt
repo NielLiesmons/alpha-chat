@@ -33,8 +33,8 @@ fun HomeSearchPillSurface(
     FrostedChromeSurface(
         modifier = modifier,
         shape = RoundedCornerShape(cornerRadius),
-        tint = PolliColors.Gray,
-        borderColor = PolliColors.ShellBorder,
+        tint = PolliColors.Foreground,
+        borderColor = PolliColors.Border,
         hazeState = hazeState,
         hazeStyle = polliSearchPanelHazeStyle(),
         content = content,

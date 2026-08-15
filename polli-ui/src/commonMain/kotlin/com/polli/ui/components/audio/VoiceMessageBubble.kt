@@ -46,11 +46,11 @@ fun VoiceMessageBubble(
     modifier: Modifier = Modifier,
 ) {
     val bars = remember(waveformSeed) { generateWaveformBars(waveformSeed, 64) }
-    val playBg = if (isOutgoing) PolliColors.White.copy(alpha = 0.22f) else PolliColors.Black33
-    val playIcon = if (enabled && !isLoading) PolliColors.White else PolliColors.White33
-    val playedWave = if (isOutgoing) PolliColors.White.copy(alpha = 0.85f) else accent().light.copy(alpha = 0.9f)
-    val unplayedWave = if (isOutgoing) PolliColors.White.copy(alpha = 0.28f) else PolliColors.White33
-    val timeColor = if (isOutgoing) PolliColors.White66 else PolliColors.White33
+    val playBg = if (isOutgoing) PolliColors.White.copy(alpha = 0.22f) else PolliColors.Overlay33
+    val playIcon = if (enabled && !isLoading) PolliColors.White else PolliColors.Text33
+    val playedWave = if (isOutgoing) PolliColors.White.copy(alpha = 0.66f) else accent().light.copy(alpha = 0.9f)
+    val unplayedWave = if (isOutgoing) PolliColors.White.copy(alpha = 0.28f) else PolliColors.Text33
+    val timeColor = if (isOutgoing) PolliColors.Text66 else PolliColors.Text33
     val remainingMs =
         if (durationMs > 0L) {
             (durationMs - positionMs).coerceAtLeast(0L)
@@ -95,7 +95,7 @@ fun VoiceMessageBubble(
         Spacer(modifier = Modifier.width(8.dp))
         Box(modifier = Modifier.weight(1f)) {
             if (isLoading) {
-                LoadingAudioWaveform(color = PolliColors.White8)
+                LoadingAudioWaveform(color = PolliColors.Text8)
             } else {
                 AudioWaveform(
                     bars = bars,

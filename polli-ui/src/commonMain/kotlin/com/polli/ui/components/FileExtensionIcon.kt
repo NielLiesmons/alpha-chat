@@ -53,7 +53,7 @@ fun FileExtensionIcon(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(shape)
-                .background(PolliColors.White8),
+                .background(PolliColors.Text8),
             contentAlignment = Alignment.Center,
         ) {
             Text(

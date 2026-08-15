@@ -22,10 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.polli.core.time.RelativeTimeFormat
-import com.polli.core.chat.ChatCategory
 import com.polli.domain.model.InboxItem
-import com.polli.ui.components.InboxAvatarBadge
-import com.polli.ui.components.InboxAvatarWithBadge
 import com.polli.ui.theme.PolliColors
 import com.polli.ui.theme.PolliDimens
 import com.polli.ui.theme.accent
@@ -45,12 +42,7 @@ fun ChatInboxCard(
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Box(modifier = Modifier.width(PolliDimens.AvatarSize).padding(top = 2.dp)) {
-                InboxAvatarWithBadge(
-                    badge = inboxAvatarBadge(item.category),
-                    avatarSize = PolliDimens.AvatarSize,
-                ) {
-                    avatar()
-                }
+                avatar()
             }
             Column(
                 modifier = Modifier
@@ -74,7 +66,7 @@ fun ChatInboxCard(
                     )
                     Text(
                         text = RelativeTimeFormat.format(item.updatedAt, nowSec),
-                        color = PolliColors.White33,
+                        color = PolliColors.Text33,
                         fontSize = 12.sp,
                     )
                 }
@@ -87,7 +79,7 @@ fun ChatInboxCard(
                 ) {
                     Text(
                         text = inboxPreviewLine(item),
-                        color = PolliColors.White66,
+                        color = PolliColors.Text66,
                         fontSize = 14.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -121,10 +113,3 @@ private fun inboxPreviewLine(item: InboxItem): String = buildString {
     item.previewAuthor?.let { append("$it: ") }
     append(if (item.preview.isBlank()) "No messages yet" else item.preview)
 }
-
-private fun inboxAvatarBadge(category: ChatCategory): InboxAvatarBadge? =
-    when (category) {
-        ChatCategory.Mail -> InboxAvatarBadge.Mail
-        ChatCategory.Space -> null // spaces emoji badge — coming later
-        else -> null
-    }

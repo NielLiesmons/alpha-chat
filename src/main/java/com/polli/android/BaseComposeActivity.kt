@@ -1,23 +1,36 @@
 package com.polli.android
 
-import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
-import androidx.core.view.WindowCompat
+import com.polli.android.navigation.PolliNavTransitions
+import com.polli.android.settings.AppPrefs
+import com.polli.android.theme.PolliWindowChrome
 
-/** Base for Polli Compose activities — enforces gray-mode #121212 chrome. */
+/** Base for Polli Compose activities — enforces themed window chrome. */
 abstract class BaseComposeActivity : ComponentActivity() {
+
+    /**
+     * When true, [finish] plays the standard lab slide-out (opposite of slide-in).
+     * Home / launcher roots override this to false.
+     */
+    protected open val usesSlideNavigation: Boolean = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val polliBlack = Color.parseColor("#121212")
-        window.statusBarColor = polliBlack
-        window.navigationBarColor = polliBlack
-        window.decorView.setBackgroundColor(polliBlack)
-        WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = false
-            isAppearanceLightNavigationBars = false
+        PolliWindowChrome.apply(this, AppPrefs(this))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        PolliWindowChrome.apply(this, AppPrefs(this))
+    }
+
+    override fun finish() {
+        super.finish()
+        if (usesSlideNavigation) {
+            PolliNavTransitions.applyClose(this)
         }
     }
 }

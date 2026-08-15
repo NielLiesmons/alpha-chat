@@ -41,7 +41,7 @@ fun ChatSpaceInfoTab(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(PolliColors.Black)
+                .background(PolliColors.Background)
                 .verticalScroll(rememberScrollState())
                 .padding(top = topPadding)
                 .padding(bottom = 24.dp),
@@ -61,14 +61,14 @@ fun ChatSpaceInfoTab(
             Spacer(modifier = Modifier.padding(8.dp))
             Text(
                 text = state.displayName,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleMedium,
             )
             if (!state.statusText.isNullOrBlank()) {
                 Spacer(modifier = Modifier.padding(6.dp))
                 Text(
                     text = state.statusText,
-                    color = PolliColors.White66,
+                    color = PolliColors.Text66,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -78,7 +78,7 @@ fun ChatSpaceInfoTab(
             ShellDivider(screenPad = 0.dp)
             Text(
                 text = state.lastSeenText,
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             )
@@ -88,7 +88,7 @@ fun ChatSpaceInfoTab(
             ShellDivider(screenPad = 0.dp)
             Text(
                 text = "Members",
-                color = PolliColors.White33,
+                color = PolliColors.Text33,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),

@@ -25,6 +25,7 @@ import com.google.zxing.integration.android.IntentIntegrator
 import com.polli.android.BaseAppCompatComposeActivity
 import com.polli.android.media.MediaEditLauncher
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.settings.AppPrefs
 import com.polli.android.theme.PolliTheme
 import com.polli.android.ui.AppInsets
@@ -92,7 +93,8 @@ class AdvancedOnboardingActivity : BaseAppCompatComposeActivity(), DcEventCenter
         if (EngineBridge.getContext(this).isConfigured == 1) {
             val uri = intent.data
             if (uri != null) {
-                startActivity(
+                PolliNavTransitions.start(
+                    this,
                     Intent(this, RelayListActivity::class.java).apply {
                         putExtra(RelayListActivity.EXTRA_QR_DATA, uri.toString())
                     },
@@ -179,11 +181,11 @@ class AdvancedOnboardingActivity : BaseAppCompatComposeActivity(), DcEventCenter
                 true
             }
             R.id.menu_proxy_settings -> {
-                startActivity(Intent(this, ProxySettingsActivity::class.java))
+                PolliNavTransitions.start(this, Intent(this, ProxySettingsActivity::class.java))
                 true
             }
             R.id.menu_view_log -> {
-                startActivity(Intent(this, LogViewActivity::class.java))
+                PolliNavTransitions.start(this, Intent(this, LogViewActivity::class.java))
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -291,11 +293,12 @@ class AdvancedOnboardingActivity : BaseAppCompatComposeActivity(), DcEventCenter
             dialog.dismiss()
         }
         view.findViewById<android.widget.Button>(R.id.login_button)?.setOnClickListener {
-            startActivity(Intent(this, EditRelayActivity::class.java))
+            PolliNavTransitions.start(this, Intent(this, EditRelayActivity::class.java))
             dialog.dismiss()
         }
         view.findViewById<android.widget.Button>(R.id.scan_qr_button)?.setOnClickListener {
             scanProviderQr.launch(Intent(this, RegistrationQrActivity::class.java))
+            PolliNavTransitions.applyOpen(this)
             dialog.dismiss()
         }
         dialog.show()

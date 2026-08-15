@@ -50,9 +50,9 @@ fun PolliSwitch(
         if (checked) {
             Modifier.background(accent().gradientBrush(), RoundedCornerShape(10.dp))
         } else {
-            Modifier.background(PolliColors.White16, RoundedCornerShape(10.dp))
+            Modifier.background(PolliColors.Text16, RoundedCornerShape(10.dp))
         }
-    val knobColor = if (checked) PolliColors.White else PolliColors.White33
+    val knobColor = if (checked) PolliColors.White else PolliColors.Text33
 
     Box(
         modifier = modifier

@@ -28,7 +28,7 @@ fun DetailScreenHeader(
         }
         Text(
             text = title,
-            color = PolliColors.White85,
+            color = PolliColors.Text,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(start = if (backButton != null) 12.dp else 0.dp),
         )

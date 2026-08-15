@@ -154,7 +154,7 @@ internal class ViewVoiceBubble(context: Context) : LinearLayout(context) {
         playButton.isEnabled = enabled && !isLoading
 
         waveform.progress = progress
-        waveform.playedColor = if (isOutgoing) ViewChatUi.whiteAlpha(0.85f) else incomingAccentColor()
+        waveform.playedColor = if (isOutgoing) ViewChatUi.whiteAlpha(0.66f) else incomingAccentColor()
         waveform.unplayedColor = if (isOutgoing) ViewChatUi.whiteAlpha(0.28f) else ViewChatUi.whiteAlpha(0.33f)
         waveform.isLoading = isLoading
         waveform.setOnSeekListener(

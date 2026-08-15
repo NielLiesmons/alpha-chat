@@ -62,6 +62,7 @@ class ChatController(
     private var eventObserver: AutoCloseable? = null
     private var registered = false
     private var reloadJob: Job? = null
+    private var draftPersistJob: Job? = null
 
     fun consumeScrollToBottomOnReload(): Boolean {
         if (!scrollToBottomOnReload) return false
@@ -147,6 +148,20 @@ class ChatController(
 
     fun updateDraft(text: String) {
         draft = text
+        // Debounce engine draft writes — sync JSON-RPC on every keystroke was the main
+        // composer lag (DC also persists drafts off the hot typing path).
+        draftPersistJob?.cancel()
+        draftPersistJob =
+            scope.launch {
+                delay(DRAFT_PERSIST_DEBOUNCE_MS)
+                persistDraft()
+            }
+    }
+
+    /** Flush pending draft to the engine (send / pause / dispose). */
+    fun flushDraft() {
+        draftPersistJob?.cancel()
+        draftPersistJob = null
         persistDraft()
     }
 
@@ -157,7 +172,7 @@ class ChatController(
     fun setReply(message: ChatMessage?) {
         replyTo = message
         editingMessageId = -1
-        persistDraft()
+        flushDraft()
         bumpComposer()
     }
 
@@ -223,6 +238,8 @@ class ChatController(
         if (chatId <= 0) return
         val text = draft.trim()
         if (text.isEmpty()) return
+        draftPersistJob?.cancel()
+        draftPersistJob = null
         val editId = editingMessageId
         if (editId > 0) {
             messages.editMessage(editId, text)
@@ -247,6 +264,8 @@ class ChatController(
     }
 
     fun clearAfterSend(reload: Boolean = true) {
+        draftPersistJob?.cancel()
+        draftPersistJob = null
         editingMessageId = -1
         draft = ""
         replyTo = null
@@ -269,7 +288,11 @@ class ChatController(
 
     fun dispose() {
         unregisterEvents()
-        persistDraft()
+        flushDraft()
+    }
+
+    companion object {
+        private const val DRAFT_PERSIST_DEBOUNCE_MS = 400L
     }
 
     private fun freshMessageCount(): Int =

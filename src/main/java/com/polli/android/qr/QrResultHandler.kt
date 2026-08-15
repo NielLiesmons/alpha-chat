@@ -8,6 +8,7 @@ import androidx.appcompat.app.AlertDialog
 import com.b44t.messenger.DcContext
 import com.b44t.messenger.DcLot
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.onboarding.AdvancedOnboardingActivity
 import com.polli.android.onboarding.AccountSetupActivity
 import com.polli.android.platform.EngineBridge
@@ -23,14 +24,18 @@ object QrResultHandler {
         val parsed = dc.checkQr(trimmed)
         when (parsed.state) {
             DcContext.DC_QR_LOGIN, DcContext.DC_QR_ACCOUNT -> {
-                activity.startActivity(
+                PolliNavTransitions.start(
+                    activity,
                     AccountSetupActivity.intent(activity).apply {
                         putExtra(AccountSetupActivity.EXTRA_QR_DATA, trimmed)
                     },
                 )
             }
             DcContext.DC_QR_ASK_VERIFYCONTACT, DcContext.DC_QR_ASK_VERIFYGROUP -> {
-                activity.startActivity(AdvancedOnboardingActivity.intentWithQr(activity, trimmed))
+                PolliNavTransitions.start(
+                    activity,
+                    AdvancedOnboardingActivity.intentWithQr(activity, trimmed),
+                )
             }
             DcContext.DC_QR_BACKUP2 -> showBackup2Dialog(activity, trimmed)
             DcContext.DC_QR_BACKUP_TOO_NEW -> {
@@ -48,7 +53,8 @@ object QrResultHandler {
         if (context is Activity) {
             when (parsed.state) {
                 DcContext.DC_QR_LOGIN, DcContext.DC_QR_ACCOUNT -> {
-                    context.startActivity(
+                    PolliNavTransitions.start(
+                        context,
                         AccountSetupActivity.intent(context).apply {
                             putExtra(AccountSetupActivity.EXTRA_QR_DATA, rawQr.trim())
                         },

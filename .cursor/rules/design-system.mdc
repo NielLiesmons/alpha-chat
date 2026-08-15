@@ -42,7 +42,11 @@ Do not invent one-off divider heights or colors.
 
 ## Horizontal scroll rows
 
-Stories row, tab row, and similar rows scroll horizontally. Their **direct parent must not clip** overflow (`clipToBounds()` off on ancestors). Apply horizontal padding on the row itself, not on a clipping wrapper. Full-bleed dividers sit in a sibling `Column` above/below the padded scroll row (see home stories row).
+Horizontal scroll rows' **direct parent must not clip** overflow (`clipToBounds()` off on ancestors). Apply horizontal padding on the row itself, not on a clipping wrapper.
+
+## Home bottom nav
+
+Floating frosted pill (`FrostedChromeSurface` + `Foreground66`), fully rounded. Tabs: **Posts · Chats · Mail**. Dock insets match chat composer: horizontal `HomeBottomNavHPadding` (10dp), bottom `max(HomeBottomNavBottomMin, navigationBarBottom())`.
 
 ## Spacing
 
@@ -50,7 +54,7 @@ Stories row, tab row, and similar rows scroll horizontally. Their **direct paren
 |---------|-------|
 | Screen horizontal padding | 14dp (`HomeBarPadding`) |
 | Section gap (home chrome) | 14dp (`TabSectionGap`) |
-| Stories row vertical pad | 10dp top / 12dp bottom (`StoryRowVerticalPadTop/Bottom`) |
+| Home bottom nav float | 10dp side / `max(10dp, nav)` bottom |
 
 **14dp** is the default horizontal inset. Full-width dividers and images bleed edge-to-edge; padded content uses 14dp on the element or container — not both on the same layer.
 

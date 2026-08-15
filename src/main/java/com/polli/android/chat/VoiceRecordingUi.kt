@@ -75,7 +75,7 @@ internal fun VoiceRecordingInline(
                     .background(rougeGradient()),
                 contentAlignment = Alignment.Center,
             ) {
-                PolliIcon(PolliIconName.Cross, 16.dp, PolliColors.White66)
+                PolliIcon(PolliIconName.Cross, 16.dp, PolliColors.Text66)
             }
         } else {
             Row(
@@ -86,7 +86,7 @@ internal fun VoiceRecordingInline(
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = formatVoiceRecordTime(ms),
-                    color = PolliColors.White85,
+                    color = PolliColors.Text,
                     fontSize = 15.sp,
                 )
             }
@@ -95,7 +95,7 @@ internal fun VoiceRecordingInline(
         if (locked) {
             Text(
                 text = stringResource(R.string.cancel),
-                color = PolliColors.White66,
+                color = PolliColors.Text66,
                 fontSize = 14.sp,
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
@@ -148,10 +148,10 @@ private fun SlideToCancelHint(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        PolliIcon(PolliIconName.ChevronLeft, 12.dp, PolliColors.White33)
+        PolliIcon(PolliIconName.ChevronLeft, 12.dp, PolliColors.Text33)
         Text(
             text = stringResource(R.string.chat_record_slide_to_cancel),
-            color = PolliColors.White33,
+            color = PolliColors.Text33,
             fontSize = 13.sp,
         )
     }
@@ -184,13 +184,13 @@ internal fun VoiceLockPill(
             .width(PolliDimens.ChatFloatingChromeSize)
             .height(64.dp)
             .clip(RoundedCornerShape(20.dp))
-            .background(PolliColors.Gray)
-            .border(PolliDimens.ShellBorderWidth, PolliColors.ShellBorder, RoundedCornerShape(20.dp))
+            .background(PolliColors.Foreground)
+            .border(PolliDimens.ShellBorderWidth, PolliColors.Border, RoundedCornerShape(20.dp))
             .padding(top = 8.dp, bottom = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
     ) {
-        PolliIcon(PolliIconName.ArrowUp, 16.dp, PolliColors.White66.copy(alpha = 0.6f + progress * 0.4f))
-        PolliIcon(PolliIconName.Lock, 18.dp, PolliColors.White85.copy(alpha = 0.65f + progress * 0.35f))
+        PolliIcon(PolliIconName.ArrowUp, 16.dp, PolliColors.Text66.copy(alpha = 0.6f + progress * 0.4f))
+        PolliIcon(PolliIconName.Lock, 18.dp, PolliColors.Text.copy(alpha = 0.65f + progress * 0.35f))
     }
 }

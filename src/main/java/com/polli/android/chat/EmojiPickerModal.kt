@@ -39,7 +39,7 @@ import com.polli.android.theme.PolliDimens
 import com.polli.android.ui.AppInsets
 import com.polli.android.ui.FrostedChromeSurface
 import com.polli.android.ui.PolliScreenScrim
-import com.polli.android.ui.polliModalSheetHazeStyle
+import com.polli.android.ui.polliHazeStyle
 import dev.chrisbanes.haze.HazeState
 
 private const val ModalEnterDurationMs = 280
@@ -59,7 +59,8 @@ fun EmojiPickerModal(
     val bottomSafe = AppInsets.navigationBarBottom()
     val sheetHeight = (config.screenHeightDp.dp * 0.55f).coerceAtLeast(360.dp)
     val shape = RoundedCornerShape(PolliDimens.ModalRadius)
-    val modalHazeStyle = remember { polliModalSheetHazeStyle() }
+    val frostTint = PolliColors.Foreground66
+    val modalHazeStyle = remember(PolliColors.isDark, frostTint) { polliHazeStyle(frostTint) }
     val recentProvider = remember(context) { PolliRecentEmojiProvider(context.applicationContext) }
 
     var sheetHeightPx by remember { mutableIntStateOf(0) }
@@ -123,8 +124,8 @@ fun EmojiPickerModal(
                                 onClick = {},
                             ),
                     shape = shape,
-                    tint = PolliColors.Gray66,
-                    borderColor = PolliColors.White8,
+                    tint = PolliColors.Foreground66,
+                    borderColor = PolliColors.Text8,
                     hazeState = hazeState,
                     hazeStyle = modalHazeStyle,
                 ) {

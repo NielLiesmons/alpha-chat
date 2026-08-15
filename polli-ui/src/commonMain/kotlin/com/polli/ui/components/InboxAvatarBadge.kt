@@ -40,10 +40,10 @@ fun InboxAvatarWithBadge(
                         .align(Alignment.BottomEnd)
                         .size(PolliDimens.InboxAvatarBadgeSize)
                         .clip(CircleShape)
-                        .background(PolliColors.Black)
+                        .background(PolliColors.Background)
                         .border(
                             width = PolliDimens.InboxAvatarBadgeBorder,
-                            color = PolliColors.White16,
+                            color = PolliColors.Text16,
                             shape = CircleShape,
                         )
                         .padding(PolliDimens.InboxAvatarBadgeInset),

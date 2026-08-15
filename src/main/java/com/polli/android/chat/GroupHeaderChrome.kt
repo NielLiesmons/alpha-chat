@@ -130,8 +130,6 @@ internal fun ChatHeaderTitleRow(
             RoundBackButton(
                 onClick = onBack,
                 hazeState = hazeState,
-                iconSize = 20.dp,
-                iconEndPadding = 3.dp,
             )
             ChatHeaderAvatarButton(
                 name = title,
@@ -160,7 +158,7 @@ internal fun ChatHeaderTitleRow(
         ) {
             Text(
                 text = title,
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style =
                     TextStyle(
                         fontSize = 15.sp,
@@ -203,7 +201,7 @@ internal fun ChatHeaderAvatarButton(
                 Modifier
                     .size(buttonSize)
                     .clip(CircleShape)
-                    .background(PolliColors.Gray66),
+                    .background(PolliColors.Foreground66),
             contentAlignment = Alignment.Center,
         ) {
             PolliAvatar(
@@ -299,7 +297,7 @@ private fun ChatHeaderSearchTabPill(
     val shape = CircleShape
     val interaction = remember { MutableInteractionSource() }
     // Match home search glyph: White33 at rest, White when selected.
-    val iconColor = if (selected) PolliColors.White else PolliColors.White33
+    val iconColor = if (selected) PolliColors.White else PolliColors.Text33
 
     Box(
         modifier =
@@ -311,8 +309,8 @@ private fun ChatHeaderSearchTabPill(
                         Modifier.background(accent().gradientBrush(0.66f))
                     } else {
                         Modifier
-                            .background(PolliColors.Gray66)
-                            .border(PolliDimens.ShellBorderWidth, PolliColors.ShellBorder, shape)
+                            .background(PolliColors.Foreground66)
+                            .border(PolliDimens.ShellBorderWidth, PolliColors.Border, shape)
                     },
                 )
                 .clickable(
@@ -354,8 +352,8 @@ private fun ChatHeaderIconTabPill(
                         Modifier.background(accent().gradientBrush(0.66f))
                     } else {
                         Modifier
-                            .background(PolliColors.Gray66)
-                            .border(PolliDimens.ShellBorderWidth, PolliColors.ShellBorder, shape)
+                            .background(PolliColors.Foreground66)
+                            .border(PolliDimens.ShellBorderWidth, PolliColors.Border, shape)
                     },
                 )
                 .clickable(
@@ -369,7 +367,7 @@ private fun ChatHeaderIconTabPill(
         PolliIcon(
             icon = icon,
             size = PolliDimens.HomeSearchGlyphSize,
-            color = if (selected) PolliColors.White else PolliColors.White66,
+            color = if (selected) PolliColors.White else PolliColors.Text66,
         )
     }
 }
@@ -399,8 +397,8 @@ private fun ChatHeaderTabPill(
                         Modifier.background(accent().gradientBrush(0.66f))
                     } else {
                         Modifier
-                            .background(PolliColors.Gray66)
-                            .border(PolliDimens.ShellBorderWidth, PolliColors.ShellBorder, shape)
+                            .background(PolliColors.Foreground66)
+                            .border(PolliDimens.ShellBorderWidth, PolliColors.Border, shape)
                     },
                 )
                 .clickable(
@@ -413,7 +411,7 @@ private fun ChatHeaderTabPill(
     ) {
         Text(
             text = label,
-            color = if (selected) PolliColors.White else PolliColors.White66,
+            color = if (selected) PolliColors.White else PolliColors.Text66,
             fontFamily = com.polli.ui.theme.PolliFontFamily,
             fontSize = fontSize,
             fontWeight = FontWeight.Medium,

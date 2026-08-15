@@ -39,7 +39,7 @@ fun ArchiveScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = topInset),
     ) {
         DetailScreenHeader(
@@ -49,7 +49,7 @@ fun ArchiveScreen(
         ShellDivider(screenPad = 0.dp)
         if (items.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(emptyLabel, color = PolliColors.White33)
+                Text(emptyLabel, color = PolliColors.Text33)
             }
         } else {
             LazyColumn(

@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.google.zxing.integration.android.IntentIntegrator
 import com.polli.android.BaseComposeActivity
 import com.polli.android.navigation.AppNav
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.permissions.BackgroundSetup
 import com.polli.android.qr.BackupTransferActivity
 import com.polli.android.qr.QrResultHandler
@@ -19,6 +20,9 @@ import com.polli.ui.screens.WelcomeScreen
 import androidx.compose.ui.unit.dp
 
 class WelcomeActivity : BaseComposeActivity() {
+    /** Root onboarding — no slide-out when leaving to home / launcher. */
+    override val usesSlideNavigation: Boolean = false
+
     private val scanQr = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data ?: return@registerForActivityResult
         val raw = data.getStringExtra(RegistrationQrActivity.QRDATA_EXTRA)
@@ -46,10 +50,11 @@ class WelcomeActivity : BaseComposeActivity() {
                                     putExtra(RegistrationQrActivity.ADD_AS_SECOND_DEVICE_EXTRA, true)
                                 },
                             )
+                            PolliNavTransitions.applyOpen(this)
                         }
                     },
                     onAdvancedSetup = {
-                        startActivity(AdvancedOnboardingActivity.intent(this))
+                        PolliNavTransitions.start(this, AdvancedOnboardingActivity.intent(this))
                     },
                 )
             }
@@ -65,7 +70,7 @@ class WelcomeActivity : BaseComposeActivity() {
     private fun handleBackupQrExtra(intent: Intent?) {
         val backupQr = intent?.getStringExtra(BACKUP_QR_EXTRA) ?: return
         intent.removeExtra(BACKUP_QR_EXTRA)
-        startActivity(BackupTransferActivity.receiverIntent(this, backupQr))
+        PolliNavTransitions.start(this, BackupTransferActivity.receiverIntent(this, backupQr))
     }
 
     companion object {

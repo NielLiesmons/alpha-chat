@@ -26,12 +26,12 @@ fun QrPasteDialog(
     var text by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title, color = PolliColors.White85) },
+        title = { Text(title, color = PolliColors.Text) },
         text = {
             Column {
                 Text(
                     hint,
-                    color = PolliColors.White33,
+                    color = PolliColors.Text33,
                     modifier = Modifier.padding(bottom = 12.dp),
                 )
                 OutlinedTextField(
@@ -47,7 +47,7 @@ fun QrPasteDialog(
             PolliGhostButton(
                 label = "Continue",
                 onClick = { onSubmit(text.trim()) },
-                color = if (text.isNotBlank()) PolliColors.White85 else PolliColors.White16,
+                color = if (text.isNotBlank()) PolliColors.Text else PolliColors.Text16,
             )
         },
         dismissButton = {

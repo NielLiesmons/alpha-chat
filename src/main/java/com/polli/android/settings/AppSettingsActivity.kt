@@ -64,7 +64,7 @@ fun AppSettingsScreen(onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop() + 48.dp)
             .padding(bottom = AppInsets.navigationBarBottom() + 32.dp)
             .verticalScroll(rememberScrollState())
@@ -73,7 +73,7 @@ fun AppSettingsScreen(onBack: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             RoundBackButton(onClick = onBack)
             Spacer(modifier = Modifier.padding(12.dp))
-            Text("Settings", color = PolliColors.White85, style = MaterialTheme.typography.titleLarge)
+            Text("Settings", color = PolliColors.Text, style = MaterialTheme.typography.titleLarge)
         }
         Spacer(modifier = Modifier.padding(16.dp))
         SettingsToggle(
@@ -101,13 +101,13 @@ private fun SettingsToggle(
             .fillMaxWidth()
             .padding(vertical = 6.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(PolliColors.Gray33)
+            .background(PolliColors.Foreground33)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PolliIcon(icon, 18.dp, PolliColors.White66)
+        PolliIcon(icon, 18.dp, PolliColors.Text66)
         Spacer(modifier = Modifier.padding(10.dp))
-        Text(title, color = PolliColors.White85, modifier = Modifier.weight(1f))
+        Text(title, color = PolliColors.Text, modifier = Modifier.weight(1f))
         PolliSwitch(checked = checked, onCheckedChange = onChecked)
     }
 }

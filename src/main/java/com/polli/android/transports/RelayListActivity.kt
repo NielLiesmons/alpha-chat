@@ -51,6 +51,7 @@ import com.b44t.messenger.DcContext
 import com.b44t.messenger.DcEvent
 import com.google.zxing.integration.android.IntentIntegrator
 import com.polli.android.BaseComposeActivity
+import com.polli.android.navigation.PolliNavTransitions
 import com.polli.android.platform.EngineBridge
 import com.polli.android.platform.PlatformLegacyUtil
 import com.polli.android.settings.AppPrefs
@@ -184,7 +185,8 @@ class RelayListActivity : BaseComposeActivity(), DcEventCenter.DcEventDelegate {
     }
 
     private fun openEdit(relay: TransportListEntry) {
-        startActivity(
+        PolliNavTransitions.start(
+            this,
             Intent(this, EditRelayActivity::class.java)
                 .putExtra(EditRelayActivity.EXTRA_ADDR, relay.param.addr),
         )
@@ -243,7 +245,7 @@ private fun RelayListContent(
     onEditRelay: (TransportListEntry) -> Unit,
     onDeleteRelay: (TransportListEntry) -> Unit,
 ) {
-    Box(modifier = Modifier.fillMaxSize().background(PolliColors.Black)) {
+    Box(modifier = Modifier.fillMaxSize().background(PolliColors.Background)) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp).padding(top = AppInsets.statusBarTop() + 8.dp, bottom = 8.dp),
@@ -253,7 +255,7 @@ private fun RelayListContent(
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     stringResource(R.string.transports),
-                    color = PolliColors.White85,
+                    color = PolliColors.Text,
                     style = MaterialTheme.typography.titleLarge,
                 )
             }
@@ -273,8 +275,8 @@ private fun RelayListContent(
         }
         FloatingActionButton(
             onClick = onAddRelay,
-            containerColor = PolliColors.Gray,
-            contentColor = PolliColors.White85,
+            containerColor = PolliColors.Foreground,
+            contentColor = PolliColors.Text,
             modifier =
                 Modifier
                     .align(Alignment.BottomEnd)
@@ -312,11 +314,11 @@ private fun RelayRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, color = PolliColors.White85, style = MaterialTheme.typography.bodyLarge)
+                Text(title, color = PolliColors.Text, style = MaterialTheme.typography.bodyLarge)
                 if (extras.isNotEmpty()) {
                     Text(
                         extras.joinToString(" · "),
-                        color = PolliColors.White33,
+                        color = PolliColors.Text33,
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -325,7 +327,7 @@ private fun RelayRow(
                 Icon(
                     Icons.Filled.Check,
                     contentDescription = stringResource(R.string.used_for_sending),
-                    tint = PolliColors.White85,
+                    tint = PolliColors.Text,
                     modifier = Modifier.size(20.dp),
                 )
             }

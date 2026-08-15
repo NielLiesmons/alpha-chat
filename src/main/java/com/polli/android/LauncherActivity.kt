@@ -17,6 +17,8 @@ class LauncherActivity : AppCompatActivity() {
             intent.extras?.let { putExtras(it) }
         }
         startActivity(launch)
+        overridePendingTransition(0, 0)
         finish()
+        overridePendingTransition(0, 0)
     }
 }

@@ -1,86 +1,82 @@
 ---
-description: Design system — accent, dividers, modals, spacing, horizontal scroll rows
+description: Design system — accent, neutrals, frost, dividers, modals, spacing
 alwaysApply: true
 ---
 
 # Polli Chat — Design System
 
-Agent guidelines for the Polli UI layer in **polli-chat**. Intentionally minimal — only patterns this app actually uses. For Zapstore/Webapp rules, see those projects' `spec/guidelines/` trees; do not copy unrelated tokens here.
+Agent guidelines for the Polli UI layer in **polli-chat**. Intentionally minimal — only patterns this app actually uses.
 
 ## Code locations
 
 | What | File |
 |------|------|
-| Colors | `polli-ui/src/commonMain/kotlin/com/polli/ui/theme/PolliColors.kt` |
-| Spacing & stroke | `polli-ui/src/commonMain/kotlin/com/polli/ui/theme/PolliDimens.kt` |
-| Theme & accent | `polli-ui/.../PolliTheme.kt`, `polli-chat/src/.../theme/Accent.kt` |
-| Dividers | `polli-chat/src/.../ui/ShellDivider.kt` |
-| Frosted surfaces & scrim | `polli-chat/src/.../ui/PolliBackdrop.kt` |
-| Modals | `polli-chat/src/.../ui/AppModal.kt` |
+| Neutrals | `polli-ui/.../theme/PolliColors.kt` (`PolliColorScheme`) |
+| Spacing & stroke | `polli-ui/.../theme/PolliDimens.kt` |
+| Theme + accent | `polli-ui/.../theme/PolliTheme.kt`, `AccentThemes.kt` |
+| Frosted chrome | `PolliBackdrop.kt` (Android), `PolliChrome.kt` (KMP) |
+| Dividers | `ShellDivider` |
+| Modals | `AppModal` |
+
+## Theme mode
+
+**Light or Dark only** (`ThemeMode` in prefs → Profiles → Appearance). No system / AMOLED modes.
+
+## Neutrals (semantic)
+
+Opacity ladder: **100%** (plain), **66%**, **33%**, then **16 / 11 / 8 / 4**. **No 85% step.**
+
+| Token | Dark | Light | Use |
+|-------|------|-------|-----|
+| `Background` | `#0A0A0A` + accent tint | `#F2F2F4` + accent tint | App canvas |
+| `Foreground` | solid `#232323` | solid `#FFFFFF` | Opaque elevated chrome |
+| `Foreground66` | `#333333` @ 66% | `#FFFFFF` @ 66% | **Frost tint** (modals, composer, back btn) |
+| `Foreground33` | `#333` @ 33% | `#FFF` @ 33% | Lighter frost / washes |
+| `Text` | `#FFFFFF` | `#000000` | Primary text / icons |
+| `Text66` … `Text4` | white alphas | black alphas | Secondary → whisper |
+| `Border` / `Divider` | white @ 11% / 8% | black @ 11% / 8% | Chrome edges |
+| `Overlay66` … `Overlay8` | black alphas | black alphas | Scrims (always dark) |
+| `White` | always `#FFFFFF` | always `#FFFFFF` | On-accent / outgoing bubble body |
+
+Access via `PolliColors.Background`, `PolliColors.Text`, `PolliColors.Foreground66`, etc. Values flip with theme automatically.
 
 ## Accent color
 
-Polli uses **one accent color** per user (blurple presets, configurable in Profiles → Appearance). Access in Compose via `accent()` from `LocalAccentPalette`. Use for story rings, selected tabs, primary highlights. Do not scatter fixed accent hex values.
+One accent per user (`accent()` / `LocalAccentPalette`). Story rings, selected tabs, primary CTAs, outgoing bubbles. Do not hardcode accent hex.
+
+## Frosted chrome (required pattern)
+
+Modals, chat composer / bottom bar, frosted back buttons, bubble overlays share **one** recipe:
+
+1. Tint = `PolliColors.Foreground66` (dark: `#333`@66%, light: `#FFF`@66%)
+2. Blur = `FrostedChromeSurface` + `polliHazeStyle` (preserves the 66% alpha)
+3. Border = `PolliColors.Border`
+
+Do not invent modal-only colors or bump frost to ~90% opaque. Opaque look-alikes without blur still use `Foreground66` (or solid `Foreground` when truly solid).
 
 ## Dividers
 
-Standard divider: **`ShellDivider`**.
-
-| Property | Token |
-|----------|-------|
-| Height | `PolliDimens.ShellDividerWidth` (1dp) |
-| Color | `PolliColors.ShellDivider` (= `White8`, ~8% white) |
-
-```kotlin
-ShellDivider(screenPad = 0.dp)   // edge-to-edge (Profiles rows, stories row)
-ShellDivider()                   // inset 14dp (`HomeBarPadding`)
-```
-
-Reference: Profiles screen list rows, home stories row (top + bottom full-bleed dividers).
+`ShellDivider` — height `ShellDividerWidth`, color `PolliColors.Divider`.
 
 ## Modals
 
-Pattern: dimmed barrier + frosted sheet sampling content behind.
-
-1. Register background with `.hazeSource(hazeState)` on the screen body.
-2. Show `PolliScreenScrim` for the flat dim (`PolliModalBarrier`) — **no blur on the scrim**.
-3. Modal sheet uses `FrostedChromeSurface` + `polliModalSheetHazeStyle()`.
-4. Sheet enters by sliding up from below the viewport with a short opacity fade (`AppModal`).
+1. `.hazeSource(hazeState)` on screen body  
+2. `PolliScreenScrim` for dim (no blur on scrim)  
+3. Sheet = `FrostedChromeSurface` + `polliModalSheetHazeStyle()`  
 
 ## Horizontal scroll rows
 
-Examples: channel stories, home tab pills.
-
-- Use `horizontalScroll` on the row.
-- Pad the row (`StoriesRowPaddingStart`, `HomeBarPadding`, etc.), not a clipping parent.
-- **Do not** put `clipToBounds()` on the direct parent of a horizontal scroll row — rings/pills get clipped at the edges.
-- Pair with full-bleed `ShellDivider(screenPad = 0.dp)` when separating sections (stories row).
+Pad the row, not a clipping parent. No `clipToBounds()` on the direct parent of horizontal scroll.
 
 ## Spacing
 
 | Token | Value | Use |
 |-------|-------|-----|
-| `HomeBarPadding` | 14dp | Default screen horizontal inset |
-| `TabSectionGap` | 14dp | Gap between home chrome blocks (stories ↔ tabs ↔ feed) |
-| `StoryRowVerticalPadTop/Bottom` | 10dp | Stories content ↔ divider (home) |
-| `StoryRowDividerGap` | 10dp | Header/tabs ↔ story-row dividers (home) |
+| `HomeBarPadding` | 14dp | Default horizontal inset |
+| `TabSectionGap` | 14dp | Home chrome blocks |
+| `HomeBottomNavHPadding` | 10dp | Floating bottom nav side inset (same as composer) |
+| `HomeBottomNavBottomMin` | 10dp | Floating bottom nav above safe area (`max` with nav inset) |
 
-## Surfaces (basics)
+## Home bottom nav
 
-| Token | Use |
-|-------|-----|
-| `Black` | App / feed background |
-| `Gray66` | Modal & composer frost base |
-| `Gray` | Search panel frost (darker) |
-| `White8` / `ShellDivider` | Divider line color |
-
-## What we are *not* documenting yet
-
-Button factories, icon registry, typography scale, and screen transition specs live in `polli-ui`. Add sections here only when polli-chat has a concrete, verified pattern.
-
-## General rules
-
-- Use `PolliColors` / `PolliDimens` — no raw hex or magic dp in feature code.
-- Reuse `ShellDivider`, `AppModal`, `FrostedChromeSurface` instead of one-offs.
-- When adding a new screen section separated by lines, default to `ShellDivider(screenPad = 0.dp)` unless inset dividers match surrounding 14dp content.
-- **No hover background washes** on desktop. Use `Modifier.polliClickable()` (`indication = null`) or `PolliPrimaryButton` / `PolliGhostButton` — never Material `TextButton` or default `clickable` (they paint a gray hover tint). Optional hover feedback is scale only, like Zapstore tab buttons.
+Floating frosted pill (`FrostedChromeSurface` + `Foreground66`), fully rounded. Three tabs: **Posts · Chats · Mail**. Same dock math as the chat composer: horizontal `HomeBottomNavHPadding`, bottom `max(HomeBottomNavBottomMin, navigationBarBottom())`.

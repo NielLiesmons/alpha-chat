@@ -60,9 +60,9 @@ fun QuotedMessageBlock(
 
     val (accent, nameColor) = quoteColors(quote, style)
     val (bg, previewColor) = when (style) {
-        QuotedMessageStyle.Composer -> PolliColors.White8 to PolliColors.White66
-        QuotedMessageStyle.InIncomingBubble -> PolliColors.Black33 to PolliColors.White66
-        QuotedMessageStyle.InOutgoingBubble -> PolliColors.Black33 to PolliColors.White85
+        QuotedMessageStyle.Composer -> PolliColors.Text8 to PolliColors.Text66
+        QuotedMessageStyle.InIncomingBubble -> PolliColors.Overlay33 to PolliColors.Text66
+        QuotedMessageStyle.InOutgoingBubble -> PolliColors.Overlay33 to PolliColors.Text
     }
     val bodyPad = when (style) {
         QuotedMessageStyle.Composer ->
@@ -117,7 +117,7 @@ fun QuotedMessageBlock(
                     }
                     Text(
                         text = "×",
-                        color = PolliColors.White33,
+                        color = PolliColors.Text33,
                         fontSize = 20.sp,
                         lineHeight = 20.sp,
                         modifier = Modifier.clickable(onClick = onClear),
@@ -233,12 +233,12 @@ private fun previewText(body: String): String =
 
 private fun quoteColors(quote: MessageQuote, style: QuotedMessageStyle): Pair<Color, Color> {
     val seed = quoteColorSeed(quote)
-    val name = ProfileColors.authorNameColor(seed).copy(alpha = 0.85f)
+    val name = ProfileColors.authorNameColor(seed)
     if (style == QuotedMessageStyle.InOutgoingBubble) {
         return name to name
     }
-    if (seed.isBlank()) return PolliColors.White33 to PolliColors.White33
-    val accent = ProfileColors.stringToColor(seed).copy(alpha = 0.85f)
+    if (seed.isBlank()) return PolliColors.Text33 to PolliColors.Text33
+    val accent = ProfileColors.stringToColor(seed)
     return accent to name
 }
 

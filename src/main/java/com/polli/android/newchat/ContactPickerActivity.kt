@@ -131,7 +131,7 @@ private fun ContactPickerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop())
             .padding(horizontal = 16.dp),
     ) {
@@ -144,13 +144,13 @@ private fun ContactPickerScreen(
                 modifier = Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(PolliColors.Gray33)
+                    .background(PolliColors.Foreground33)
                     .padding(horizontal = 14.dp, vertical = 10.dp),
-                textStyle = MaterialTheme.typography.bodyMedium.copy(color = PolliColors.White85),
+                textStyle = MaterialTheme.typography.bodyMedium.copy(color = PolliColors.Text),
                 cursorBrush = SolidColor(PolliColors.White),
                 decorationBox = { inner ->
                     if (query.isEmpty()) {
-                        Text("Search contacts", color = PolliColors.White33)
+                        Text("Search contacts", color = PolliColors.Text33)
                     }
                     inner()
                 },
@@ -198,15 +198,15 @@ private fun ContactPickerScreen(
                     )
                     Spacer(modifier = Modifier.padding(8.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(contact.displayName, color = PolliColors.White85, style = MaterialTheme.typography.bodyMedium)
-                        Text(contact.addr, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall)
+                        Text(contact.displayName, color = PolliColors.Text, style = MaterialTheme.typography.bodyMedium)
+                        Text(contact.addr, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall)
                     }
                     if (mode == ContactPickerActivity.MODE_PICK_MULTI) {
                         Box(
                             modifier = Modifier
                                 .size(22.dp)
                                 .clip(CircleShape)
-                                .background(if (isChecked) accent().solid else PolliColors.Gray33),
+                                .background(if (isChecked) accent().solid else PolliColors.Foreground33),
                             contentAlignment = Alignment.Center,
                         ) {
                             if (isChecked) {

@@ -19,6 +19,6 @@ fun ShellDivider(screenPad: Dp = PolliDimens.HomeBarPadding) {
             .fillMaxWidth()
             .padding(horizontal = screenPad)
             .height(PolliDimens.ShellDividerWidth)
-            .background(PolliColors.ShellDivider),
+            .background(PolliColors.Divider),
     )
 }

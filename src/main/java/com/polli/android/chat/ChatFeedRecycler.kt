@@ -98,24 +98,15 @@ fun ChatFeedRecycler(
                     onFirstLoadScrollDone()
                     onScrolledToBottom()
                 }
+                // Outbound send: one instant snap (DC sendComplete). No smooth — that stacks
+                // on reverse-layout stickiness and feels like a stagger after NDSC.
                 consumeScrollToBottomOnReload() -> {
-                    scrollController.scrollToBottom(
-                        animated =
-                            (recycler.layoutManager as? LinearLayoutManager)
-                                ?.findFirstVisibleItemPosition()
-                                ?.let { it < 50 } == true,
-                    )
+                    scrollController.scrollToBottom(animated = false)
                     onScrolledToBottom()
                 }
+                // Already at bottom: reverseLayout keeps newest at index 0 — do not
+                // post another scrollToBottom (DC reloadList skips this path).
                 scrollController.isAtChatBottom() -> {
-                    if (msgDelta > 0) {
-                        scrollController.scrollToBottom(
-                            animated =
-                                (recycler.layoutManager as? LinearLayoutManager)
-                                    ?.findFirstVisibleItemPosition()
-                                    ?.let { it < 50 } == true,
-                        )
-                    }
                     onScrolledToBottom()
                 }
                 msgDelta > 0 -> onUnreadBelow(msgDelta)
@@ -189,9 +180,12 @@ fun ChatFeedRecycler(
             update = { recycler ->
                 val prevBottomPad = recycler.paddingBottom
                 recycler.setPadding(0, topPadPx, 0, bottomPadPx)
+                // Composer height change while at bottom: instant snap only if we drifted
+                // off index 0 — avoid a deferred second scroll fight with afterFeedSync.
                 if (bottomPadPx != prevBottomPad && scrollController.isAtChatBottom()) {
-                    recycler.post {
-                        (recycler.layoutManager as? LinearLayoutManager)?.scrollToPosition(0)
+                    val lm = recycler.layoutManager as? LinearLayoutManager
+                    if (lm != null && lm.findFirstVisibleItemPosition() != 0) {
+                        lm.scrollToPosition(0)
                     }
                 }
                 scrollController.recyclerView = recycler

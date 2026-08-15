@@ -36,7 +36,7 @@ fun TabCountBadge(
     val badgeHeight = tabHeight - inset * 2
     val singleDigit = label.length == 1
     val shape = if (singleDigit) CircleShape else RoundedCornerShape(50)
-    val bg = if (selected) accent().solid else PolliColors.White8
+    val bg = if (selected) accent().solid else PolliColors.Text8
 
     Box(
         modifier =
@@ -56,7 +56,7 @@ fun TabCountBadge(
     ) {
         Text(
             text = label,
-            color = if (selected) PolliColors.White else PolliColors.White85,
+            color = if (selected) PolliColors.White else PolliColors.Text,
             style =
                 TextStyle(
                     fontSize = 11.sp,

@@ -30,7 +30,7 @@ fun ComposerAttachmentPreview(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(PolliColors.White16)
+            .background(PolliColors.Text16)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -48,15 +48,15 @@ fun ComposerAttachmentPreview(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(PolliColors.White16),
+                    .background(PolliColors.Text16),
                 contentAlignment = Alignment.Center,
             ) {
-                PolliIcon(PolliIconName.Options, 20.dp, PolliColors.White66)
+                PolliIcon(PolliIconName.Options, 20.dp, PolliColors.Text66)
             }
         }
         Text(
             text = attachment.label,
-            color = PolliColors.White85,
+            color = PolliColors.Text,
             fontSize = 14.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -71,7 +71,7 @@ fun ComposerAttachmentPreview(
                 .clickable(onClick = onClear),
             contentAlignment = Alignment.Center,
         ) {
-            PolliIcon(PolliIconName.Cross, 14.dp, PolliColors.White33)
+            PolliIcon(PolliIconName.Cross, 14.dp, PolliColors.Text33)
         }
     }
 }

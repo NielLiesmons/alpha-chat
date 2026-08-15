@@ -30,7 +30,7 @@ internal class BubbleSwipeHost(
             background =
                 GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
-                    setColor(0x54333333) // PolliColors.Gray33
+                    setColor(0x54333333) // PolliColors.Foreground33
                 }
             alpha = 0f
             visibility = INVISIBLE

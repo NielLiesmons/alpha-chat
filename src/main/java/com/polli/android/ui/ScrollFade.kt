@@ -25,8 +25,8 @@ import com.polli.android.theme.PolliColors
 import com.polli.android.theme.PolliDimens
 import kotlin.math.min
 
-private const val CHAT_FEED_TOP_FADE_MID_ALPHA = 0.85f
-/** Normalized Y within the top fade band where the 85% midpoint sits. */
+private const val CHAT_FEED_TOP_FADE_MID_ALPHA = 1f
+/** Normalized Y within the top fade band where full opacity sits. */
 private const val CHAT_FEED_TOP_FADE_MID_STOP = 0.5f
 /** Normalized Y where the fade leaves the solid top band. */
 private const val CHAT_FEED_TOP_FADE_SOLID_STOP = 0.22f
@@ -50,7 +50,7 @@ fun Modifier.scrollFadeMask(
  * Three-stop edge gradients over the chat feed (pass-through touches).
  *
  * Bottom fade height = safe area + composer bar + 8dp; midpoint at 75% black, inner edge transparent.
- * Top fade is the reverse (from the top screen edge), with a held midpoint at 85% black.
+ * Top fade is the reverse (from the top screen edge), with a held full-opacity midpoint.
  */
 @Composable
 fun ChatFeedEdgeGradients(
@@ -87,8 +87,8 @@ fun ChatFeedEdgeGradients(
                         brush = Brush.verticalGradient(
                             colorStops = arrayOf(
                                 0f to Color.Transparent,
-                                0.5f to PolliColors.Black.copy(alpha = 0.75f),
-                                1f to PolliColors.Black,
+                                0.5f to PolliColors.Background.copy(alpha = 0.75f),
+                                1f to PolliColors.Background,
                             ),
                             startY = bottomTop,
                             endY = h,
@@ -100,13 +100,13 @@ fun ChatFeedEdgeGradients(
 
                 val topPx = with(density) { topFadeHeight.toPx() }
                 if (topPx > 0f) {
-                    val midColor = PolliColors.Black.copy(alpha = CHAT_FEED_TOP_FADE_MID_ALPHA)
+                    val midColor = PolliColors.Background.copy(alpha = CHAT_FEED_TOP_FADE_MID_ALPHA)
                     val solidStop = min(CHAT_FEED_TOP_FADE_SOLID_STOP, CHAT_FEED_TOP_FADE_MID_STOP - 0.05f)
                     drawRect(
                         brush = Brush.verticalGradient(
                             colorStops = arrayOf(
-                                0f to PolliColors.Black,
-                                solidStop to PolliColors.Black,
+                                0f to PolliColors.Background,
+                                solidStop to PolliColors.Background,
                                 CHAT_FEED_TOP_FADE_MID_STOP to midColor,
                                 1f to Color.Transparent,
                             ),

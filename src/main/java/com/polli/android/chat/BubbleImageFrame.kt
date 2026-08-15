@@ -42,7 +42,7 @@ fun aspectRatioFromFile(file: File): Float? {
 
 /**
  * Bubble media image: full [contentWidth], height from aspect ratio (capped).
- * Image is fit-center inside the frame; letterbox gaps use [PolliColors.Black16].
+ * Image is fit-center inside the frame; letterbox gaps use [PolliColors.Overlay16].
  */
 @Composable
 fun BubbleImageFrame(
@@ -63,7 +63,7 @@ fun BubbleImageFrame(
             .width(contentWidth)
             .height(frameHeight)
             .clip(RoundedCornerShape(IMAGE_CORNER))
-            .background(PolliColors.Black16)
+            .background(PolliColors.Overlay16)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
@@ -98,7 +98,7 @@ fun BubbleVideoThumbnailFrame(
             .width(contentWidth)
             .height(frameHeight)
             .clip(RoundedCornerShape(IMAGE_CORNER))
-            .background(PolliColors.Black16)
+            .background(PolliColors.Overlay16)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -119,12 +119,12 @@ fun BubbleVideoThumbnailFrame(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .background(PolliColors.Black.copy(alpha = 0.15f)),
+                .background(PolliColors.Background.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center,
         ) {
             androidx.compose.material3.Text(
                 text = "▶",
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
             )
         }

@@ -236,7 +236,7 @@ class ProxySettingsActivity : BaseComposeActivity(), DcEventCenter.DcEventDelega
 
     @Composable
     private fun ProxyContent() {
-        Box(modifier = Modifier.fillMaxSize().background(PolliColors.Black)) {
+        Box(modifier = Modifier.fillMaxSize().background(PolliColors.Background)) {
             Column(modifier = Modifier.fillMaxSize()) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
@@ -247,7 +247,7 @@ class ProxySettingsActivity : BaseComposeActivity(), DcEventCenter.DcEventDelega
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         stringResource(R.string.proxy_settings),
-                        color = PolliColors.White85,
+                        color = PolliColors.Text,
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f),
                     )
@@ -281,25 +281,25 @@ class ProxySettingsActivity : BaseComposeActivity(), DcEventCenter.DcEventDelega
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(host, color = PolliColors.White85, style = MaterialTheme.typography.bodyLarge)
-                Text(protocol, color = PolliColors.White33, style = MaterialTheme.typography.bodySmall)
+                Text(host, color = PolliColors.Text, style = MaterialTheme.typography.bodyLarge)
+                Text(protocol, color = PolliColors.Text33, style = MaterialTheme.typography.bodySmall)
                 if (isSelected && connectivityLabel != null) {
-                    Text(connectivityLabel!!, color = PolliColors.White66, style = MaterialTheme.typography.bodySmall)
+                    Text(connectivityLabel!!, color = PolliColors.Text66, style = MaterialTheme.typography.bodySmall)
                 }
             }
             if (isSelected) {
                 Icon(
                     Icons.Filled.Check,
                     contentDescription = null,
-                    tint = PolliColors.White85,
+                    tint = PolliColors.Text,
                     modifier = Modifier.size(20.dp),
                 )
             }
             IconButton(onClick = { onProxyShare(proxyUrl) }) {
-                Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.proxy_share_link), tint = PolliColors.White66)
+                Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.proxy_share_link), tint = PolliColors.Text66)
             }
             IconButton(onClick = { onProxyDelete(proxyUrl) }) {
-                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.proxy_delete), tint = PolliColors.White66)
+                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.proxy_delete), tint = PolliColors.Text66)
             }
         }
     }

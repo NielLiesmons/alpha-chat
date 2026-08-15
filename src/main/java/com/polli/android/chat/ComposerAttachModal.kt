@@ -56,13 +56,13 @@ private fun AttachActionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(PolliColors.Gray33)
+            .background(PolliColors.Foreground33)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        PolliIcon(icon, 18.dp, PolliColors.White66)
-        Text(label, color = PolliColors.White85, fontSize = 15.sp)
+        PolliIcon(icon, 18.dp, PolliColors.Text66)
+        Text(label, color = PolliColors.Text, fontSize = 15.sp)
     }
 }

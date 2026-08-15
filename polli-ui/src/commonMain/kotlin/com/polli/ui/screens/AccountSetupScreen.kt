@@ -48,7 +48,7 @@ fun AccountSetupScreen(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(PolliColors.Black)
+                .background(PolliColors.Background)
                 .padding(top = topInset + 8.dp)
                 .padding(horizontal = 24.dp)
                 .padding(bottom = bottomInset),
@@ -61,7 +61,7 @@ fun AccountSetupScreen(
             Spacer(modifier = Modifier.padding(16.dp))
             Text(
                 text = "Create account",
-                color = PolliColors.White85,
+                color = PolliColors.Text,
                 style = MaterialTheme.typography.titleLarge,
             )
             Spacer(modifier = Modifier.padding(20.dp))
@@ -76,10 +76,10 @@ fun AccountSetupScreen(
                 enabled = !busy,
                 colors =
                     TextFieldDefaults.colors(
-                        focusedTextColor = PolliColors.White85,
-                        unfocusedTextColor = PolliColors.White85,
-                        focusedContainerColor = PolliColors.Gray33,
-                        unfocusedContainerColor = PolliColors.Gray33,
+                        focusedTextColor = PolliColors.Text,
+                        unfocusedTextColor = PolliColors.Text,
+                        focusedContainerColor = PolliColors.Foreground33,
+                        unfocusedContainerColor = PolliColors.Foreground33,
                     ),
             )
             Spacer(modifier = Modifier.padding(24.dp))

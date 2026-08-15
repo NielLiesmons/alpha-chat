@@ -35,7 +35,7 @@ internal class ViewQuoteBlock(context: Context) : LinearLayout(context) {
         background =
             GradientDrawable().apply {
                 cornerRadius = cornerPx.toFloat()
-                setColor(0x55000000) // PolliColors.Black33
+                setColor(0x55000000) // PolliColors.Overlay33
             }
         accentBar.background =
             GradientDrawable().apply {
@@ -100,7 +100,7 @@ internal class ViewQuoteBlock(context: Context) : LinearLayout(context) {
             } else {
                 val c = ProfileColors.stringToColor(seed)
                 android.graphics.Color.argb(
-                    (0.85f * 255).roundToInt(),
+                    255,
                     (c.red * 255).roundToInt(),
                     (c.green * 255).roundToInt(),
                     (c.blue * 255).roundToInt(),
@@ -119,7 +119,7 @@ internal class ViewQuoteBlock(context: Context) : LinearLayout(context) {
             previewView.visibility = VISIBLE
             previewView.text = preview
             previewView.setTextColor(
-                if (isOutgoing) ViewChatUi.whiteAlpha(0.85f) else ViewChatUi.whiteAlpha(0.66f),
+                if (isOutgoing) ViewChatUi.whiteAlpha(1f) else ViewChatUi.whiteAlpha(0.66f),
             )
         } else {
             previewView.visibility = GONE

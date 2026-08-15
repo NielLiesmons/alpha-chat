@@ -97,7 +97,7 @@ fun ProfilePic(
     val showSigil = sigilOnlyMode || !showPhoto
 
     val clickMod = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
-    val sigilBgMod = if (showSigil) Modifier.background(PolliColors.Gray33) else Modifier
+    val sigilBgMod = if (showSigil) Modifier.background(PolliColors.Foreground33) else Modifier
     Box(
         modifier = modifier
             .size(size)
@@ -195,49 +195,4 @@ private fun resolveSigilIdentity(
     } catch (_: Exception) {
     }
     return seed
-}
-
-@Composable
-fun RoundBackButton(
-    onClick: () -> Unit,
-    hazeState: HazeState? = null,
-    iconSize: Dp = 14.dp,
-    iconEndPadding: Dp = 0.dp,
-) {
-    val buttonSize = PolliDimens.DetailBackButtonSize
-    val iconModifier = if (iconEndPadding > 0.dp) {
-        Modifier.padding(end = iconEndPadding)
-    } else {
-        Modifier
-    }
-    if (hazeState != null) {
-        FrostedCircleButton(
-            onClick = onClick,
-            hazeState = hazeState,
-            modifier = Modifier.size(buttonSize),
-        ) {
-            PolliIcon(
-                PolliIconName.ChevronLeft,
-                iconSize,
-                PolliColors.White33,
-                modifier = iconModifier,
-            )
-        }
-    } else {
-        Box(
-            modifier = Modifier
-                .size(buttonSize)
-                .clip(CircleShape)
-                .background(PolliColors.Gray66)
-                .clickable(onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            PolliIcon(
-                PolliIconName.ChevronLeft,
-                iconSize,
-                PolliColors.White33,
-                modifier = iconModifier,
-            )
-        }
-    }
 }

@@ -88,7 +88,7 @@ private fun ReactionPill(
                 scaleY = scale.value
             }
             .clip(RoundedCornerShape(999.dp))
-            .background(PolliColors.White8)
+            .background(PolliColors.Text8)
             .then(
                 if (onReactionClick != null) {
                     Modifier.clickable { onReactionClick(reaction.emoji) }
@@ -127,7 +127,7 @@ private fun ReactionPill(
         } else {
             Text(
                 text = reaction.count.toString(),
-                color = PolliColors.White66,
+                color = PolliColors.Text66,
                 fontSize = 11.sp,
                 lineHeight = 11.sp,
             )
@@ -157,7 +157,7 @@ fun BubbleReactionPicker(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(20.dp))
-                    .background(PolliColors.Gray66)
+                    .background(PolliColors.Foreground66)
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -180,7 +180,7 @@ fun BubbleReactionPicker(
                 modifier = Modifier
                     .padding(top = 6.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(PolliColors.Gray33)
+                    .background(PolliColors.Foreground33)
                     .padding(horizontal = 4.dp, vertical = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -202,7 +202,7 @@ private fun BubbleActionChip(label: String, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            color = PolliColors.White85,
+            color = PolliColors.Text,
             style = MaterialTheme.typography.labelSmall,
             textAlign = TextAlign.Center,
         )

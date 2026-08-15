@@ -44,7 +44,7 @@ fun NoteEditorScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .imePadding(),
     ) {
         NoteEditorTopBar(
@@ -76,7 +76,7 @@ fun NoteEditorScreen(
                     .fillMaxWidth()
                     .padding(top = 8.dp, bottom = 12.dp),
                 textStyle = TextStyle(
-                    color = PolliColors.White85,
+                    color = PolliColors.Text,
                     fontFamily = FontFamily.Monospace,
                     fontSize = MaterialTheme.typography.bodyLarge.fontSize,
                     lineHeight = MaterialTheme.typography.bodyLarge.lineHeight,
@@ -87,7 +87,7 @@ fun NoteEditorScreen(
                         if (viewModel.body.isEmpty()) {
                             Text(
                                 "# Title\n\nWrite markdown here…",
-                                color = PolliColors.White16,
+                                color = PolliColors.Text16,
                                 fontFamily = FontFamily.Monospace,
                                 style = MaterialTheme.typography.bodyLarge,
                             )
@@ -101,7 +101,7 @@ fun NoteEditorScreen(
                 ShellDivider(screenPad = 0.dp)
                 Text(
                     "Preview",
-                    color = PolliColors.White33,
+                    color = PolliColors.Text33,
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
                 )
@@ -109,7 +109,7 @@ fun NoteEditorScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(PolliColors.Gray33)
+                        .background(PolliColors.Foreground33)
                         .padding(14.dp),
                 ) {
                     NoteMarkdownPreview(markdown = viewModel.body)
@@ -138,7 +138,7 @@ private fun NoteEditorTopBar(
         RoundBackButton(onClick = onBack)
         Text(
             text = title,
-            color = PolliColors.White85,
+            color = PolliColors.Text,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier
                 .weight(1f)
@@ -147,12 +147,12 @@ private fun NoteEditorTopBar(
         TextButton(onClick = onTogglePreview) {
             Text(
                 if (showPreview) "Hide preview" else "Preview",
-                color = PolliColors.White66,
+                color = PolliColors.Text66,
             )
         }
         if (canDelete) {
             TextButton(onClick = onDelete) {
-                Text("Delete", color = PolliColors.White33)
+                Text("Delete", color = PolliColors.Text33)
             }
         }
     }

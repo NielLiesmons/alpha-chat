@@ -224,6 +224,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     fun updateDraft(text: String) = ensureController().updateDraft(text)
 
+    fun flushDraft() = ensureController().flushDraft()
+
     fun setReply(message: ChatMessage?) {
         ensureController().setReply(message)
         overlayAnchor = null

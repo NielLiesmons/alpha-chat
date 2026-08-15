@@ -106,7 +106,7 @@ fun ChannelStoriesOverlay(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(PolliColors.Black.copy(alpha = scrimAlpha)),
+                .background(PolliColors.Background.copy(alpha = scrimAlpha)),
         )
 
         Box(

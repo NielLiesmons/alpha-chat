@@ -5,7 +5,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import com.polli.ui.components.polliClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,15 +15,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.MaterialTheme
@@ -33,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,13 +36,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -58,7 +48,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.polli.ui.theme.PolliFontFamily
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
@@ -72,6 +61,7 @@ import com.polli.ui.theme.accent
 import com.polli.ui.theme.AppInsets
 import com.polli.ui.components.ArchiveLinkRow
 import com.polli.ui.components.ChatInboxCard
+import com.polli.ui.components.FrostedChromeSurface
 import com.polli.ui.components.rememberLazyListShowTopFadeDerived
 import com.polli.ui.components.PolliScreenScrim
 import com.polli.ui.components.rememberPolliHazeState
@@ -79,23 +69,12 @@ import com.polli.ui.components.scrollFadeMask
 import com.polli.ui.components.HomeBackHandler
 import com.polli.ui.components.ProfileAvatar
 import com.polli.ui.components.SelfAvatar
-import com.polli.ui.home.HomeNote
-import com.polli.ui.home.HomeSearchPanelBody
-import com.polli.ui.home.StackedTabAvatars
 import com.polli.ui.components.TabCountBadge
-import com.polli.ui.components.tabPillTrailingInset
-import com.polli.ui.home.mailUnreadChats
-import com.polli.ui.home.totalUnreadMessages
+import com.polli.ui.home.HomeSearchPanelBody
 import com.polli.ui.home.HomeSearchPanelHeightMeasurer
 import com.polli.ui.home.HomeSearchActionButton
 import com.polli.ui.home.HomeSearchPillSurface
-import com.polli.ui.home.NotesTab
-import com.polli.ui.home.SigilsTab
-import com.polli.ui.home.StoryLaunchBounds
-import com.polli.ui.home.StoryRingEntry
-import com.polli.ui.home.StoryRingLogic
-import com.polli.ui.home.StoryRingStyle
-import com.polli.ui.home.StorySession
+import com.polli.ui.home.totalUnreadMessages
 import com.polli.ui.home.rememberArchiveLinkState
 import com.polli.ui.home.rememberInboxItems
 import com.polli.domain.repository.ChatRepository
@@ -107,7 +86,7 @@ import androidx.compose.ui.unit.Dp
 private val SearchExpandEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 private const val SearchExpandDurationMs = 380
 
-enum class HomeTab { Spaces, Mail, Notes, Sigils }
+enum class HomeTab { Posts, Chats, Mail }
 
 @Composable
 fun HomeScreen(
@@ -115,21 +94,15 @@ fun HomeScreen(
     profileSeed: String,
     chatRepository: ChatRepository,
     archivedChatsTitle: String = "Archived chats",
-    notes: List<HomeNote> = emptyList(),
-    storyRingLoader: ((List<InboxItem>, Long) -> List<StoryRingEntry>)? = null,
-    homeEmptyHint: String = "No chats yet. Your spaces and mail appear here.",
+    homeEmptyHint: String = "No chats yet. Start a conversation to see it here.",
     onProfileClick: () -> Unit,
     onPlusClick: () -> Unit,
     onChatClick: (Int) -> Unit,
     onChannelClick: (Int) -> Unit = {},
-    /** Tapping a story ring with no recent highlight opens the channel/profile page. */
-    onChannelProfileClick: (Int) -> Unit = onChannelClick,
     onSearch: (String) -> Unit = {},
     onArchiveClick: () -> Unit = {},
     onNewNote: () -> Unit = {},
-    onOpenNote: (Int) -> Unit = {},
     shareRelayTitle: String? = null,
-    storiesOverlay: (@Composable (StorySession, () -> Unit) -> Unit)? = null,
     chatAvatar: @Composable (InboxItem, Dp) -> Unit = { item, size ->
         ProfileAvatar(name = item.name, seed = item.colorSeed, size = size)
     },
@@ -138,12 +111,10 @@ fun HomeScreen(
     },
 ) {
     var searchPanelOpen by remember { mutableStateOf(false) }
-    var storySession by remember { mutableStateOf<StorySession?>(null) }
-    var storyRingRefreshKey by remember { mutableIntStateOf(0) }
     var dragExpandProgress by remember { mutableFloatStateOf(0f) }
     var isDraggingExpand by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
-    var tab by remember { mutableStateOf(HomeTab.Spaces) }
+    var tab by remember { mutableStateOf(HomeTab.Chats) }
     val listState = rememberLazyListState()
     val showTopFade by rememberLazyListShowTopFadeDerived(listState)
     val focusRequester = remember { FocusRequester() }
@@ -165,21 +136,24 @@ fun HomeScreen(
     )
 
     val loadedItems = rememberInboxItems(chatRepository, query)
-    val loadedChannels = remember(loadedItems) {
-        loadedItems.filter { it.category == ChatCategory.Channel }
-    }
     val nowSec = remember { System.currentTimeMillis() / 1000 }
-    val storyRingEntries =
-        storyRingLoader?.invoke(loadedChannels, nowSec)
-            ?: StoryRingLogic.buildEntries(loadedChannels, nowSec)
     val archiveLink = rememberArchiveLinkState(chatRepository)
-    val spaceItems =
-        remember(loadedItems) { loadedItems.filter { it.category == ChatCategory.Space } }
-    val mailItems =
-        remember(loadedItems) { loadedItems.filter { it.category == ChatCategory.Mail } }
-    val spacesUnreadTotal = remember(spaceItems) { totalUnreadMessages(spaceItems) }
-    val mailUnreadTotal = remember(mailItems) { totalUnreadMessages(mailItems) }
-    val mailUnreadPreview = remember(mailItems) { mailUnreadChats(mailItems) }
+    val postItems =
+        remember(loadedItems) {
+            loadedItems
+                .filter { it.category == ChatCategory.Channel }
+                .sortedByDescending { it.updatedAt }
+        }
+    val chatItems =
+        remember(loadedItems) {
+            loadedItems
+                .filter {
+                    it.category == ChatCategory.Space || it.category == ChatCategory.Mail
+                }
+                .sortedByDescending { it.updatedAt }
+        }
+    val postsUnreadTotal = remember(postItems) { totalUnreadMessages(postItems) }
+    val chatsUnreadTotal = remember(chatItems) { totalUnreadMessages(chatItems) }
 
     fun openSearchPanel() {
         isDraggingExpand = false
@@ -253,11 +227,19 @@ fun HomeScreen(
     val chromeAlpha = (1f - expandProgress * 0.88f).coerceIn(0f, 1f)
     val barTopInset = (PolliDimens.HomeProfileSize - PolliDimens.HomeBarHeight) / 2
     val searchExpanded = searchPanelOpen || expandProgress > 0.05f
+    val navBottomPad = maxOf(
+        PolliDimens.HomeBottomNavBottomMin,
+        AppInsets.navigationBarBottom(),
+    )
+    val feedBottomPad =
+        PolliDimens.HomeBottomNavHeight +
+            navBottomPad +
+            PolliDimens.HomeBottomNavClearanceExtra
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop()),
     ) {
         var searchPanelBodyHeight by remember {
@@ -287,51 +269,13 @@ fun HomeScreen(
                 shareRelayTitle?.let { title ->
                     Text(
                         text = title,
-                        color = PolliColors.White66,
+                        color = PolliColors.Text66,
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = PolliDimens.HomeBarPadding)
                             .padding(bottom = 8.dp),
                     )
-                }
-                if (expandProgress < 0.92f) {
-                    Spacer(modifier = Modifier.height(PolliDimens.HomeChromeGap))
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        if (storyRingEntries.isNotEmpty()) {
-                            ChannelStoriesRow(
-                                entries = storyRingEntries,
-                                chatAvatar = chatAvatar,
-                                onSelect = { entry, bounds ->
-                                    when (entry.style) {
-                                        StoryRingStyle.Stale -> onChannelProfileClick(entry.channel.chatId)
-                                        else -> {
-                                            val ids = StoryRingLogic.storyChannelIds(storyRingEntries)
-                                            if (storiesOverlay != null) {
-                                                storySession =
-                                                    StorySession(
-                                                        channelId = entry.channel.chatId,
-                                                        channelIds = ids,
-                                                        launchBounds = bounds,
-                                                    )
-                                            } else {
-                                                onChannelClick(entry.channel.chatId)
-                                            }
-                                        }
-                                    }
-                                },
-                            )
-                            Spacer(modifier = Modifier.height(PolliDimens.HomeChromeGap))
-                        }
-                        TabRow(
-                            active = tab,
-                            onSelect = { tab = it },
-                            spacesUnreadCount = spacesUnreadTotal,
-                            mailUnreadCount = mailUnreadTotal,
-                            mailUnreadChats = mailUnreadPreview,
-                            chatAvatar = chatAvatar,
-                        )
-                    }
                 }
             }
 
@@ -341,77 +285,77 @@ fun HomeScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(PolliColors.Black)
+                    .background(PolliColors.Background)
                     .alpha(feedAlpha),
             ) {
-                if (tab == HomeTab.Sigils) {
-                    SigilsTab()
-                } else if (tab == HomeTab.Notes) {
-                    NotesTab(
-                        notes = notes,
-                        onNewNote = onNewNote,
-                        onOpenNote = onOpenNote,
-                    )
-                } else {
-                    val filtered =
-                        when (tab) {
-                            HomeTab.Spaces -> spaceItems
-                            HomeTab.Mail -> mailItems
-                            HomeTab.Notes, HomeTab.Sigils -> emptyList()
+                when (tab) {
+                    HomeTab.Mail -> MailPlaceholderTab()
+                    HomeTab.Posts, HomeTab.Chats -> {
+                        val filtered = when (tab) {
+                            HomeTab.Posts -> postItems
+                            HomeTab.Chats -> chatItems
+                            HomeTab.Mail -> emptyList()
                         }
-                    val showArchiveRow = tab == HomeTab.Mail && archiveLink.visible
-                    val showFeed = filtered.isNotEmpty() || showArchiveRow
+                        val showArchiveRow = tab == HomeTab.Chats && archiveLink.visible
+                        val showFeed = filtered.isNotEmpty() || showArchiveRow
 
-                    if (!showFeed) {
-                        val channelCount = loadedItems.count { it.category == ChatCategory.Channel }
-                        val hint =
-                            when {
-                                loadedItems.isEmpty() -> homeEmptyHint
-                                channelCount > 0 ->
-                                    "No chats yet. Broadcast channels and mailing lists appear in the story row above."
-                                else -> homeEmptyHint
+                        if (!showFeed) {
+                            val hint = when (tab) {
+                                HomeTab.Posts ->
+                                    "No posts yet. Broadcast channels and mailing lists appear here."
+                                HomeTab.Chats ->
+                                    if (loadedItems.isEmpty()) homeEmptyHint
+                                    else "No chats yet. Spaces and direct mail land here."
+                                HomeTab.Mail -> ""
                             }
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(
-                                text = hint,
-                                color = PolliColors.White33,
-                                style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.padding(horizontal = 24.dp),
-                                textAlign = TextAlign.Center,
-                            )
-                        }
-                    } else {
-                        LazyColumn(
-                            state = listState,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .nestedScroll(expandNestedScroll)
-                                .scrollFadeMask(showTopFade),
-                            contentPadding = PaddingValues(
-                                start = PolliDimens.HomeBarPadding,
-                                end = PolliDimens.HomeBarPadding,
-                                bottom = AppInsets.navigationBarBottom() + PolliDimens.TabContentBottomPad,
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(PolliDimens.TabSectionGap),
-                        ) {
-                            if (showArchiveRow) {
-                                item(key = "archive-link") {
-                                    ArchiveLinkRow(
-                                        label = archivedChatsTitle,
-                                        unreadCount = archiveLink.unreadCount,
-                                        onClick = onArchiveClick,
+                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = hint,
+                                    color = PolliColors.Text33,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.padding(horizontal = 24.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        } else {
+                            LazyColumn(
+                                state = listState,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .nestedScroll(expandNestedScroll)
+                                    .scrollFadeMask(showTopFade),
+                                contentPadding = PaddingValues(
+                                    start = PolliDimens.HomeBarPadding,
+                                    end = PolliDimens.HomeBarPadding,
+                                    bottom = feedBottomPad,
+                                ),
+                                verticalArrangement = Arrangement.spacedBy(PolliDimens.TabSectionGap),
+                            ) {
+                                if (showArchiveRow) {
+                                    item(key = "archive-link") {
+                                        ArchiveLinkRow(
+                                            label = archivedChatsTitle,
+                                            unreadCount = archiveLink.unreadCount,
+                                            onClick = onArchiveClick,
+                                        )
+                                    }
+                                }
+                                items(filtered, key = { it.chatId }) { item ->
+                                    ChatInboxCard(
+                                        item = item,
+                                        onClick = {
+                                            if (item.category == ChatCategory.Channel) {
+                                                onChannelClick(item.chatId)
+                                            } else {
+                                                onChatClick(item.chatId)
+                                            }
+                                        },
+                                        nowSec = nowSec,
+                                        avatar = {
+                                            chatAvatar(item, PolliDimens.AvatarSize)
+                                        },
                                     )
                                 }
-                            }
-                            items(filtered, key = { it.chatId }) { item ->
-                                ChatInboxCard(
-                                    item = item,
-                                    onClick = { onChatClick(item.chatId) },
-                                    nowSec = nowSec,
-                                    avatar = {
-                                        chatAvatar(item, PolliDimens.AvatarSize)
-                                    },
-                                )
                             }
                         }
                     }
@@ -443,11 +387,17 @@ fun HomeScreen(
             selfAvatar = selfAvatar,
         )
 
-        storySession?.let { session ->
-            storiesOverlay?.invoke(session) {
-                storySession = null
-                storyRingRefreshKey++
-            }
+        if (expandProgress < 0.92f) {
+            HomeBottomNav(
+                active = tab,
+                onSelect = { tab = it },
+                postsUnreadCount = postsUnreadTotal,
+                chatsUnreadCount = chatsUnreadTotal,
+                hazeState = hazeState,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .alpha(chromeAlpha),
+            )
         }
     }
 }
@@ -533,7 +483,7 @@ private fun HomeExpandableSearchHeader(
                         PolliIcon(
                             PolliIconName.Search,
                             PolliDimens.HomeSearchGlyphSize,
-                            PolliColors.White33,
+                            PolliColors.Text33,
                         )
                         if (showField) {
                             BasicTextField(
@@ -544,14 +494,14 @@ private fun HomeExpandableSearchHeader(
                                     .padding(horizontal = PolliDimens.HomeSearchGapAfterGlyph)
                                     .focusRequester(focusRequester),
                                 textStyle = MaterialTheme.typography.labelMedium.copy(
-                                    color = PolliColors.White85,
+                                    color = PolliColors.Text,
                                 ),
                                 cursorBrush = SolidColor(PolliColors.White),
                                 singleLine = true,
                                 decorationBox = { inner ->
                                     Box(contentAlignment = Alignment.CenterStart) {
                                         if (query.isEmpty()) {
-                                            Text("Search", color = PolliColors.White16)
+                                            Text("Search", color = PolliColors.Text16)
                                         }
                                         inner()
                                     }
@@ -561,7 +511,7 @@ private fun HomeExpandableSearchHeader(
                             Spacer(modifier = Modifier.width(PolliDimens.HomeSearchGapAfterGlyph))
                             Text(
                                 "Search",
-                                color = PolliColors.White16,
+                                color = PolliColors.Text16,
                                 style = MaterialTheme.typography.labelMedium,
                                 modifier = Modifier.weight(1f),
                             )
@@ -589,185 +539,125 @@ private fun HomeExpandableSearchHeader(
 }
 
 @Composable
-private fun ChannelStoriesRow(
-    entries: List<StoryRingEntry>,
-    chatAvatar: @Composable (InboxItem, Dp) -> Unit,
-    onSelect: (StoryRingEntry, StoryLaunchBounds) -> Unit,
-) {
-    if (entries.isEmpty()) return
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = PolliDimens.StoriesRowPaddingStart,
-                    end = PolliDimens.StoriesRowPadding,
-                )
-                .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(PolliDimens.StoryRingSpacing),
-    ) {
-        entries.forEach { entry ->
-            StoryRing(
-                entry = entry,
-                chatAvatar = chatAvatar,
-                onClick = { bounds -> onSelect(entry, bounds) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun StoryRing(
-    entry: StoryRingEntry,
-    chatAvatar: @Composable (InboxItem, Dp) -> Unit,
-    onClick: (StoryLaunchBounds) -> Unit,
-) {
-    val channel = entry.channel
-    val ringColor = when (entry.style) {
-        StoryRingStyle.Unread -> accent().solid
-        StoryRingStyle.ReadRecent -> accent().solid(0.16f)
-        StoryRingStyle.Stale -> Color.Transparent
-    }
-    var launchBounds by remember(channel.chatId) { mutableStateOf<StoryLaunchBounds?>(null) }
-    Box(
-        modifier = Modifier
-            .size(PolliDimens.StoryRingOuter)
-            .onGloballyPositioned { coords ->
-                val rect = coords.boundsInRoot()
-                launchBounds = StoryLaunchBounds(
-                    centerX = rect.left + rect.width / 2f,
-                    centerY = rect.top + rect.height / 2f,
-                    size = minOf(rect.width, rect.height),
-                )
-            }
-            .clip(CircleShape)
-            .background(ringColor)
-            .padding(PolliDimens.StoryRingStroke)
-            .polliClickable {
-                launchBounds?.let(onClick)
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(CircleShape)
-                .background(PolliColors.Black)
-                .padding(PolliDimens.StoryRingGap),
-            contentAlignment = Alignment.Center,
-        ) {
-            chatAvatar(channel, PolliDimens.StoryRingInner)
-        }
-    }
-}
-
-@Composable
-private fun TabRow(
+private fun HomeBottomNav(
     active: HomeTab,
     onSelect: (HomeTab) -> Unit,
-    spacesUnreadCount: Int,
-    mailUnreadCount: Int,
-    mailUnreadChats: List<InboxItem>,
-    chatAvatar: @Composable (InboxItem, Dp) -> Unit,
+    postsUnreadCount: Int,
+    chatsUnreadCount: Int,
+    hazeState: HazeState,
+    modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = PolliDimens.HomeBarPadding),
-        horizontalArrangement = Arrangement.spacedBy(PolliDimens.TabGap),
-        verticalAlignment = Alignment.CenterVertically,
+    val bottomPad = maxOf(
+        PolliDimens.HomeBottomNavBottomMin,
+        AppInsets.navigationBarBottom(),
+    )
+    FrostedChromeSurface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = PolliDimens.HomeBottomNavHPadding)
+            .padding(bottom = bottomPad)
+            .height(PolliDimens.HomeBottomNavHeight),
+        shape = RoundedCornerShape(PolliDimens.HomeBottomNavSegmentRadius),
+        tint = PolliColors.Foreground66,
+        borderColor = PolliColors.Border,
+        hazeState = hazeState,
     ) {
-        TabPill(
-            label = "Spaces",
-            selected = active == HomeTab.Spaces,
-            onClick = { onSelect(HomeTab.Spaces) },
-            unreadCount = spacesUnreadCount,
-        )
-        TabPill(
-            label = "Mail",
-            selected = active == HomeTab.Mail,
-            onClick = { onSelect(HomeTab.Mail) },
-            unreadCount = mailUnreadCount,
-            unreadAvatars = mailUnreadChats,
-            chatAvatar = chatAvatar,
-        )
-        TabPill(
-            label = "Notes",
-            selected = active == HomeTab.Notes,
-            onClick = { onSelect(HomeTab.Notes) },
-        )
-        TabPill(
-            label = "Sigils",
-            selected = active == HomeTab.Sigils,
-            onClick = { onSelect(HomeTab.Sigils) },
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(PolliDimens.HomeBottomNavInnerPad),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            HomeBottomNavSegment(
+                label = "Posts",
+                selected = active == HomeTab.Posts,
+                unreadCount = postsUnreadCount,
+                onClick = { onSelect(HomeTab.Posts) },
+                modifier = Modifier.weight(1f),
+            )
+            HomeBottomNavSegment(
+                label = "Chats",
+                selected = active == HomeTab.Chats,
+                unreadCount = chatsUnreadCount,
+                onClick = { onSelect(HomeTab.Chats) },
+                modifier = Modifier.weight(1f),
+            )
+            HomeBottomNavSegment(
+                label = "Mail",
+                selected = active == HomeTab.Mail,
+                unreadCount = 0,
+                onClick = { onSelect(HomeTab.Mail) },
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 
 @Composable
-private fun TabPill(
+private fun HomeBottomNavSegment(
     label: String,
     selected: Boolean,
+    unreadCount: Int,
     onClick: () -> Unit,
-    unreadCount: Int = 0,
-    unreadAvatars: List<InboxItem> = emptyList(),
-    chatAvatar: (@Composable (InboxItem, Dp) -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
-    val height = if (selected) PolliDimens.TabButtonHeight else PolliDimens.TabButtonUnselectedHeight
-    val hPadding = if (selected) PolliDimens.TabButtonHPadding else PolliDimens.TabButtonUnselectedHPadding
-    val corner = if (selected) 17.dp else PolliDimens.TabButtonUnselectedCorner
-    val fontSize = if (selected) 14.5.sp else 13.sp
-    val bg =
-        if (selected) {
-            accent().gradientBrush(0.66f)
-        } else {
-            Brush.linearGradient(listOf(PolliColors.White8, PolliColors.White8))
-        }
-    val hasStack = unreadAvatars.isNotEmpty() && chatAvatar != null
-    val stackInset = tabPillTrailingInset(selected)
-    val innerSize = height - stackInset * 2
-    val endPadding = if (hasStack) stackInset else hPadding
     Box(
-        modifier =
-            Modifier
-                .height(height)
-                .clip(RoundedCornerShape(corner))
-                .background(bg)
-                .polliClickable(onClick = onClick),
+        modifier = modifier
+            .fillMaxSize()
+            .clip(RoundedCornerShape(PolliDimens.HomeBottomNavSegmentRadius))
+            .then(
+                if (selected) {
+                    Modifier.background(accent().gradientBrush(0.66f))
+                } else {
+                    Modifier
+                },
+            )
+            .polliClickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Row(
-            modifier = Modifier.padding(start = hPadding, end = endPadding),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = label,
-                color = if (selected) PolliColors.White else PolliColors.White66,
-                style =
-                    TextStyle(
-                        fontFamily = PolliFontFamily,
-                        fontSize = fontSize,
-                        fontWeight = FontWeight.Medium,
-                        lineHeight = fontSize,
-                    ),
-            )
-            if (hasStack) {
-                Spacer(modifier = Modifier.width(8.dp))
-                StackedTabAvatars(
-                    items = unreadAvatars,
-                    avatarSize = innerSize,
-                    overlap = innerSize / 3,
-                    chatAvatar = chatAvatar!!,
-                )
-            }
-        }
+        Text(
+            text = label,
+            color = if (selected) PolliColors.White else PolliColors.Text66,
+            style = TextStyle(
+                fontFamily = PolliFontFamily,
+                fontSize = if (selected) 14.5.sp else 13.5.sp,
+                fontWeight = FontWeight.Medium,
+                lineHeight = 16.sp,
+            ),
+        )
         if (unreadCount > 0) {
             TabCountBadge(
                 count = unreadCount,
                 selected = selected,
-                modifier = Modifier.align(Alignment.TopEnd),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 2.dp, end = 6.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MailPlaceholderTab() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 32.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "Mail",
+                color = PolliColors.Text,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = "Real email for your Polli address is coming soon. Chats and spaces stay in the Chats tab.",
+                color = PolliColors.Text33,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
             )
         }
     }

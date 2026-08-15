@@ -18,8 +18,8 @@ import dev.chrisbanes.haze.HazeState
 fun BlurPanel(
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 16.dp,
-    backgroundColor: Color = PolliColors.Gray66,
-    borderColor: Color = PolliColors.White16,
+    backgroundColor: Color = PolliColors.Foreground66,
+    borderColor: Color = PolliColors.Text16,
     hazeState: HazeState? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
@@ -38,8 +38,8 @@ fun FrostedPanel(
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 16.dp,
     shape: Shape? = null,
-    backgroundColor: Color = PolliColors.Gray66,
-    borderColor: Color = PolliColors.White16,
+    backgroundColor: Color = PolliColors.Foreground66,
+    borderColor: Color = PolliColors.Text16,
     hazeState: HazeState? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {

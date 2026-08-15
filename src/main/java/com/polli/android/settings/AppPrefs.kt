@@ -12,12 +12,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Density
 import com.polli.domain.prefs.AccentPreset
+import com.polli.domain.prefs.ThemeMode
 import com.polli.domain.prefs.UiPreferences
 import com.polli.domain.prefs.UiScalePreset
 import com.polli.ui.theme.polliBaselineDensity
 
 typealias UiScalePreset = com.polli.domain.prefs.UiScalePreset
 typealias AccentPreset = com.polli.domain.prefs.AccentPreset
+typealias ThemeMode = com.polli.domain.prefs.ThemeMode
 
 private const val PREFS = "polli_prefs"
 private const val KEY_SCALE = "ui_scale_preset"
@@ -25,6 +27,7 @@ private const val KEY_SCALE_V2 = "ui_scale_preset_v2"
 private const val KEY_SCALE_V3 = "ui_scale_preset_v3"
 private const val KEY_RESPECT_SYSTEM = "respect_system_scale"
 private const val KEY_ACCENT = "accent_preset"
+private const val KEY_THEME_MODE = "theme_mode"
 private const val KEY_USE_DC_HOME = "use_dc_home"
 private const val KEY_SIGIL_ONLY = "sigil_only_mode"
 
@@ -96,7 +99,17 @@ class AppPrefs(context: Context) : UiPreferences {
 
     override var accentPreset: AccentPreset
         get() = AccentPreset.fromId(sp.getString(KEY_ACCENT, AccentPreset.Default.id) ?: AccentPreset.Default.id)
-        set(value) = sp.edit().putString(KEY_ACCENT, value.id).apply()
+        set(value) {
+            sp.edit().putString(KEY_ACCENT, value.id).apply()
+            AppSettingsNotifier.notifyChanged()
+        }
+
+    override var themeMode: ThemeMode
+        get() = ThemeMode.fromId(sp.getString(KEY_THEME_MODE, ThemeMode.Dark.id) ?: ThemeMode.Dark.id)
+        set(value) {
+            sp.edit().putString(KEY_THEME_MODE, value.id).apply()
+            AppSettingsNotifier.notifyChanged()
+        }
 
     /** Legacy debug flag — no longer switches launcher; kept for migration. */
     var useDcHome: Boolean

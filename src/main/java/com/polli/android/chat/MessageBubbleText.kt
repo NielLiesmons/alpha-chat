@@ -40,7 +40,7 @@ fun MessageBubbleText(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val bodyColor = if (isOutgoing) PolliColors.White else PolliColors.White85
+    val bodyColor = if (isOutgoing) PolliColors.White else PolliColors.Text
     val linkColor = if (isOutgoing) Color.White.copy(alpha = 0.92f) else accent().light
     val emojiOnly = remember(text) { EmojiText.isEmojiOnlyShortText(text) }
     val parts = remember(text) { MessageLinkify.splitMessageParts(text) }

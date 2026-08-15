@@ -88,8 +88,6 @@ private const val VOICE_LOCK_DRAG_PX = 120f
 private const val VOICE_MIN_MS = 1000L
 private const val VOICE_MIN_BYTES = 800L
 private const val COMPOSER_SCROLL_FADE_THRESHOLD = 4
-private val ComposerShellBg = PolliColors.Gray66
-private val ComposerShellBorder = PolliColors.ShellBorder
 
 @Composable
 fun ChatComposerDock(
@@ -255,8 +253,8 @@ fun ChatComposerDock(
             .wrapContentHeight()
             .heightIn(min = PolliDimens.ChatComposerMinHeight),
         shape = shellShape,
-        tint = ComposerShellBg,
-        borderColor = ComposerShellBorder,
+        tint = PolliColors.Foreground66,
+        borderColor = PolliColors.Border,
         hazeState = hazeState,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -327,7 +325,7 @@ fun ChatComposerDock(
                         modifier = Modifier
                             .size(PolliDimens.ChatComposerPlusSize)
                             .clip(CircleShape)
-                            .background(PolliColors.White16)
+                            .background(PolliColors.Text16)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
@@ -336,7 +334,7 @@ fun ChatComposerDock(
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        PolliIcon(PolliIconName.Plus, 18.dp, PolliColors.White66)
+                        PolliIcon(PolliIconName.Plus, 18.dp, PolliColors.Text66)
                     }
                     Box(
                         modifier = Modifier
@@ -344,6 +342,11 @@ fun ChatComposerDock(
                             .heightIn(min = 20.dp, max = 180.dp),
                         contentAlignment = composerFieldAlign,
                     ) {
+                        // Keep the caret in view when the field grows past max height.
+                        LaunchedEffect(value, textFieldHeightPx, isFocused) {
+                            if (!isFocused) return@LaunchedEffect
+                            scrollState.scrollTo(scrollState.maxValue)
+                        }
                         BasicTextField(
                             value = value,
                             onValueChange = onValueChange,
@@ -365,7 +368,7 @@ fun ChatComposerDock(
                             onTextLayout = { layout: TextLayoutResult ->
                                 textFieldHeightPx = layout.size.height.toFloat()
                             },
-                            textStyle = TextStyle(color = PolliColors.White85, fontSize = 15.sp, lineHeight = 20.sp),
+                            textStyle = TextStyle(color = PolliColors.Text, fontSize = 15.sp, lineHeight = 20.sp),
                             cursorBrush = SolidColor(PolliColors.White),
                             decorationBox = { inner ->
                                 Box(contentAlignment = composerFieldAlign) {
@@ -374,7 +377,7 @@ fun ChatComposerDock(
                                             ComposerCaret()
                                             Text(
                                                 "Message",
-                                                color = PolliColors.White33,
+                                                color = PolliColors.Text33,
                                                 fontSize = 15.sp,
                                                 lineHeight = 20.sp,
                                                 modifier = Modifier.padding(start = 1.dp),
@@ -383,7 +386,7 @@ fun ChatComposerDock(
                                     } else if (value.isEmpty()) {
                                         Text(
                                             "Message",
-                                            color = PolliColors.White33,
+                                            color = PolliColors.Text33,
                                             fontSize = 15.sp,
                                             lineHeight = 20.sp,
                                         )
@@ -484,7 +487,7 @@ fun ChatComposerDock(
                             PolliIcon(
                                 PolliIconName.Voice,
                                 22.dp,
-                                if (voiceActive) PolliColors.White else PolliColors.White33,
+                                if (voiceActive) PolliColors.White else PolliColors.Text33,
                             )
                         }
                     }
@@ -510,12 +513,12 @@ private fun ComposerEditBanner(
     ) {
         Text(
             text = stringResource(R.string.edit_message),
-            color = PolliColors.White85,
+            color = PolliColors.Text,
             style = MaterialTheme.typography.labelLarge,
         )
         Text(
             text = stringResource(android.R.string.cancel),
-            color = PolliColors.White66,
+            color = PolliColors.Text66,
             modifier = Modifier.clickable(onClick = onCancel),
             style = MaterialTheme.typography.labelMedium,
         )

@@ -114,14 +114,14 @@ fun ProfileEditScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop())
             .padding(horizontal = 16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             RoundBackButton(onClick = onBack)
             Spacer(modifier = Modifier.padding(12.dp))
-            Text("Edit profile", color = PolliColors.White85, style = MaterialTheme.typography.titleLarge)
+            Text("Edit profile", color = PolliColors.Text, style = MaterialTheme.typography.titleLarge)
         }
         Spacer(modifier = Modifier.padding(24.dp))
         key(avatarRevision) {
@@ -133,7 +133,7 @@ fun ProfileEditScreen(
         }
         Text(
             "Change photo",
-            color = PolliColors.White33,
+            color = PolliColors.Text33,
             style = MaterialTheme.typography.labelSmall,
             modifier = Modifier
                 .padding(top = 8.dp)
@@ -146,16 +146,16 @@ fun ProfileEditScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .background(PolliColors.Gray33)
+                .background(PolliColors.Foreground33)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = PolliColors.White85),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = PolliColors.Text),
             cursorBrush = SolidColor(PolliColors.White),
             decorationBox = { inner ->
-                if (displayName.isEmpty()) Text("Display name", color = PolliColors.White33)
+                if (displayName.isEmpty()) Text("Display name", color = PolliColors.Text33)
                 inner()
             },
         )
-        Text(addr, color = PolliColors.White33, modifier = Modifier.padding(top = 8.dp))
+        Text(addr, color = PolliColors.Text33, modifier = Modifier.padding(top = 8.dp))
         Spacer(modifier = Modifier.padding(24.dp))
         TextButton(
             onClick = {

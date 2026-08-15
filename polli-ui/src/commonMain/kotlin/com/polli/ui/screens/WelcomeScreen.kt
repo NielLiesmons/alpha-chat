@@ -33,7 +33,7 @@ fun WelcomeScreen(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(PolliColors.Black)
+                .background(PolliColors.Background)
                 .padding(top = topInset)
                 .padding(horizontal = 24.dp)
                 .padding(bottom = bottomInset),
@@ -49,7 +49,7 @@ fun WelcomeScreen(
         Spacer(modifier = Modifier.padding(12.dp))
         Text(
             text = "Secure messaging for everyone",
-            color = PolliColors.White33,
+            color = PolliColors.Text33,
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )

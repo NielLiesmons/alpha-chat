@@ -154,11 +154,11 @@ private fun MediaFallbackChip(
 ) {
     Text(
         text = label,
-        color = PolliColors.White85,
+        color = PolliColors.Text,
         style = MaterialTheme.typography.bodyMedium,
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(PolliColors.Black33)
+            .background(PolliColors.Overlay33)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 12.dp),
     )

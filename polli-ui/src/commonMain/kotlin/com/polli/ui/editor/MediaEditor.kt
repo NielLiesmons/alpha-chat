@@ -109,7 +109,7 @@ fun MediaEditor(
     Column(
         modifier
             .fillMaxSize()
-            .background(PolliColors.Black)
+            .background(PolliColors.Background)
             .padding(top = AppInsets.statusBarTop(), bottom = AppInsets.navigationBarBottom()),
     ) {
         TopBar(
@@ -191,7 +191,7 @@ private fun TopBar(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PillButton("Cancel", PolliColors.White66, onClick = onCancel)
+        PillButton("Cancel", PolliColors.Text66, onClick = onCancel)
         Spacer(Modifier.weight(1f))
         IconGlyph("↺", enabled = canUndo, onClick = onUndo)
         Spacer(Modifier.width(6.dp))
@@ -200,7 +200,7 @@ private fun TopBar(
         if (exporting) {
             CircularProgressIndicator(color = accent, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
         } else {
-            PillButton("Done", PolliColors.Black, background = accent, onClick = onDone)
+            PillButton("Done", PolliColors.Background, background = accent, onClick = onDone)
         }
     }
 }
@@ -224,8 +224,8 @@ private fun BottomToolbar(
                 val selected = preset == activePreset
                 PillButton(
                     text = preset.label,
-                    textColor = if (selected) PolliColors.Black else PolliColors.White85,
-                    background = if (selected) accent else PolliColors.White11,
+                    textColor = if (selected) PolliColors.Background else PolliColors.Text,
+                    background = if (selected) accent else PolliColors.Text11,
                     onClick = { onPreset(preset) },
                 )
             }
@@ -323,7 +323,7 @@ private fun CropOverlay(
                 size = Size(rect.width, rect.height),
                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2f),
             )
-            val thirdsColor = PolliColors.White33
+            val thirdsColor = PolliColors.Text33
             for (i in 1..2) {
                 val x = rect.left + rect.width * i / 3f
                 drawLine(thirdsColor, Offset(x, rect.top), Offset(x, rect.bottom), strokeWidth = 1f)
@@ -372,8 +372,8 @@ private fun TrimScrubber(
 
     Column(modifier) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(formatMs((startFrac * durationMs).toLong()), color = PolliColors.White66, fontSize = 12.sp)
-            Text(formatMs((endFrac * durationMs).toLong()), color = PolliColors.White66, fontSize = 12.sp)
+            Text(formatMs((startFrac * durationMs).toLong()), color = PolliColors.Text66, fontSize = 12.sp)
+            Text(formatMs((endFrac * durationMs).toLong()), color = PolliColors.Text66, fontSize = 12.sp)
         }
         Spacer(Modifier.height(6.dp))
         Box(
@@ -381,7 +381,7 @@ private fun TrimScrubber(
                 .fillMaxWidth()
                 .height(44.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(PolliColors.White8)
+                .background(PolliColors.Text8)
                 .onSizeChanged { boxWidth = it.width.coerceAtLeast(1) }
                 .pointerInput(durationMs) {
                     detectDragGestures(
@@ -431,7 +431,7 @@ private fun TrimScrubber(
 private fun PillButton(
     text: String,
     textColor: Color,
-    background: Color = PolliColors.White11,
+    background: Color = PolliColors.Text11,
     onClick: () -> Unit,
 ) {
     Box(
@@ -456,11 +456,11 @@ private fun IconGlyph(
         Modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(PolliColors.White8)
+            .background(PolliColors.Text8)
             .then(if (enabled) Modifier.polliClickable(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Text(glyph, color = if (enabled) PolliColors.White else PolliColors.White33, fontSize = 18.sp)
+        Text(glyph, color = if (enabled) PolliColors.White else PolliColors.Text33, fontSize = 18.sp)
     }
 }
 

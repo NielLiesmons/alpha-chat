@@ -132,7 +132,7 @@ fun ChatScrollToBottomButton(
                     .size(PolliDimens.ChatFloatingChromeSize)
                     .semantics { this.contentDescription = contentDescription },
             ) {
-                PolliIcon(PolliIconName.ArrowDown, 18.dp, PolliColors.White33)
+                PolliIcon(PolliIconName.ArrowDown, 18.dp, PolliColors.Text33)
             }
             if (unreadCount > 0) {
                 val label = if (unreadCount > 99) "99+" else unreadCount.toString()
