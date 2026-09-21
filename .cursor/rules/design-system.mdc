@@ -3,7 +3,7 @@ description: Design system — accent, dividers, modals, spacing, horizontal scr
 alwaysApply: true
 ---
 
-# Polli Chat — Design System
+# Alpha Chat — Design System
 
 Canonical spec: `spec/guidelines/DESIGN_SYSTEM.md`. Keep both in sync when changing UI conventions.
 

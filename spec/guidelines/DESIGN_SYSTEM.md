@@ -3,9 +3,9 @@ description: Design system — accent, neutrals, frost, dividers, modals, spacin
 alwaysApply: true
 ---
 
-# Polli Chat — Design System
+# Alpha Chat — Design System
 
-Agent guidelines for the Polli UI layer in **polli-chat**. Intentionally minimal — only patterns this app actually uses.
+Agent guidelines for the Alpha Chat UI layer in **alpha-chat** (formerly polli-chat). Intentionally minimal — only patterns this app actually uses.
 
 ## Code locations
 

@@ -38,7 +38,7 @@ android {
         versionCode 750
         versionName "2.52.0"
 
-        applicationId "com.polli.chat"
+        applicationId "com.alpha.chat"
         multiDexEnabled true
 
         // media3 1.9.0+ needs API 23+.
@@ -48,7 +48,7 @@ android {
         vectorDrawables.useSupportLibrary = true
 
         // base name of the generated apk
-        project.ext.set("archivesBaseName", "polli");
+        project.ext.set("archivesBaseName", "alpha-chat");
 
         buildConfigField "boolean", "DEV_BUILD", "false"
         buildConfigField "boolean", "POLLI_UI", "true"
@@ -159,7 +159,7 @@ android {
     android.applicationVariants.all { variant ->
         variant.outputs.all {
             outputFileName = outputFileName
-                    .replace("polli-chat", "polli")
+                    .replace("alpha-chat", "alpha")
                     .replace("deltachat-android", "polli")
                     .replace("deltachat", "polli")
                     .replace(".apk", "-${variant.versionName}.apk")

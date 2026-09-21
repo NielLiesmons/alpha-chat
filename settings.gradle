@@ -17,5 +17,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "polli-chat"
+rootProject.name = "alpha-chat"
 include(":polli-core", ":polli-domain", ":polli-ui", ":chatmail-rpc-client", ":polli-engine", ":polli-desktop", ":state-cryptree")
