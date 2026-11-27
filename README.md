@@ -30,4 +30,4 @@ Home tabs: Posts · Chats · Mail (Mail placeholder). Shared Drive + full Space 
 
 Open in Android Studio / standard Gradle assemble. See upstream Delta Chat Android docs for NDK/core build needs.
 
-Related repos: `alpha-admin` (web Space UI), `alpha-drive`, `alpha-api`, `alpha-ui`.
+Related repos: `alpha-team` (web Space UI), `alpha-drive`, `alpha-api`, `alpha-ui`.
